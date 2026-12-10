@@ -8,7 +8,7 @@
 
   var wangyeMockScript = document.currentScript ? document.currentScript.src : location.href;
   var wangyeMockBase = wangyeMockScript.replace(/js\/mock\.js(\?.*)?$/, '');
-  var wangyeMockKey = 'wangye_mock_db_v1';
+  var wangyeMockKey = 'wangye_mock_db_v2';
   var wangyeMockDb = null;
   var wangyeMockPromise = null;
 

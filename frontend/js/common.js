@@ -413,7 +413,7 @@
         '<button class="wangye_fp_handle" type="button" data-wangye-fp-close aria-label="收起播放器"></button>' +
         '<div class="wangye_fp_art" data-wangye-fp-art></div>' +
         '<div class="wangye_fp_info">' +
-          '<div class="wangye_fp_titlerow"><div class="wangye_fp_title" data-wangye-fp-title></div>' +
+          '<div class="wangye_fp_titlerow"><div class="wangye_fp_thumb" data-wangye-fp-thumb></div><div class="wangye_fp_title" data-wangye-fp-title></div>' +
             '<div class="wangye_fp_tools">' +
               '<button type="button" data-wangye-fp-star aria-label="收藏">' + wangye_icons.star + '</button>' +
               '<button type="button" data-wangye-fp-more aria-label="更多">' + wangye_icons.more + '</button>' +
@@ -610,6 +610,8 @@
     if (!wangye_track) return;
     wangye_fpEl.querySelector('[data-wangye-fp-art]').innerHTML =
       '<img src="' + wangye_track.cover + '" alt="' + wangye_escape(wangye_track.title) + '">';
+    wangye_fpEl.querySelector('[data-wangye-fp-thumb]').innerHTML =
+      '<img src="' + wangye_track.cover + '" alt="">';
     wangye_fpEl.querySelector('[data-wangye-fp-bg]').style.backgroundImage = 'url("' + wangye_track.cover + '")';
     wangye_fpEl.querySelector('[data-wangye-fp-title]').textContent = wangye_track.title;
     wangye_fpEl.querySelector('[data-wangye-fp-artist]').textContent = wangye_track.artist || '';

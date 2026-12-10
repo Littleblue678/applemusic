@@ -574,6 +574,12 @@ body.wangye_has_player .wangye_toast{bottom:180px}
 .wangye_fp_art img{width:100%;height:100%;object-fit:cover}
 .wangye_fp_info{margin-top:24px}
 .wangye_fp_titlerow{display:flex;align-items:center;gap:12px}
+.wangye_fp_thumb{
+  display:none;width:46px;height:46px;border-radius:7px;overflow:hidden;flex:none;
+  box-shadow:0 4px 12px rgba(0,0,0,.32);background:rgba(255,255,255,.12);
+}
+.wangye_fp_thumb img{width:100%;height:100%;object-fit:cover}
+.wangye_fp.is_lyrics .wangye_fp_thumb{display:block}
 .wangye_fp_title{flex:1;min-width:0;font-size:22px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wangye_fp_tools{display:flex;gap:10px;flex:none}
 .wangye_fp_tools button{
