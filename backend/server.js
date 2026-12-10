@@ -138,18 +138,20 @@ function wangye_seed() {
     ['陈奕迅', '香港流行男歌手，粤语与国语代表作众多，如《浮夸》《十年》。'],
     ['Taylor Swift', '美国创作型歌手，多次获得格莱美年度专辑奖。'],
     ['The Weeknd', '加拿大 R&B 歌手、制作人，代表作《Blinding Lights》《Starboy》。'],
-    ['五月天', '台湾摇滚乐队，代表作《倔强》《后来的我们》《派对动物》。']
+    ['五月天', '台湾摇滚乐队，代表作《倔强》《后来的我们》《派对动物》。'],
+    ['MULA SAKEE', '中国说唱歌手，永玄系列创作者，代表作《永玄大典》《大风歌》《见龙卸甲》等。']
   ];
   const artistIds = artists.map(function (a) { return insertArtist.run(a[0], a[1]).lastInsertRowid; });
 
   const insertAlbum = db.prepare('INSERT INTO wangye_albums(title,artist_id,category,cover,intro,year,play_count) VALUES(?,?,?,?,?,?,?)');
   const albums = [
-    ['叶惠美', artistIds[0], '华语流行', 'images/album1.svg', '周杰伦第四张专辑，以母亲名字命名，《以父之名》《晴天》《东风破》等经典都收录其中。', '2003', 128900],
-    ['新的心跳', artistIds[1], '华语流行', 'images/album2.svg', '邓紫棋的第五张录音室专辑，融合流行与电子元素，收录《多远都要在一起》《再见》等。', '2015', 98600],
-    ['U87', artistIds[2], '粤语流行', 'images/album3.svg', '陈奕迅粤语专辑代表作，《浮夸》《夕阳无限好》《葡萄成熟时》均出自这里。', '2005', 74300],
-    ['Midnights', artistIds[3], '国际流行', 'images/album4.svg', 'Taylor Swift 第十张录音室专辑，以午夜思绪为主题，收录《Anti-Hero》《Lavender Haze》等。', '2022', 188000],
-    ['Starboy', artistIds[4], 'R&B', 'images/album5.svg', 'The Weeknd 第三张录音室专辑，与 Daft Punk 合作，收录《Starboy》《I Feel It Coming》等。', '2016', 156000],
-    ['自传', artistIds[5], '摇滚', 'images/album6.svg', '五月天第九张录音室专辑，记录乐队多年的自传式创作，收录《派对动物》《后来的我们》等。', '2016', 88000]
+    ['叶惠美', artistIds[0], '华语流行', 'images/covers/yehuimei.jpg', '周杰伦第四张专辑，以母亲名字命名，《以父之名》《晴天》《东风破》等经典都收录其中。', '2003', 128900],
+    ['新的心跳', artistIds[1], '华语流行', 'images/covers/xindextiao.jpg', '邓紫棋的第五张录音室专辑，融合流行与电子元素，收录《多远都要在一起》《再见》等。', '2015', 98600],
+    ['U87', artistIds[2], '粤语流行', 'images/covers/u87.jpg', '陈奕迅粤语专辑代表作，《浮夸》《夕阳无限好》《葡萄成熟时》均出自这里。', '2005', 74300],
+    ['Midnights', artistIds[3], '国际流行', 'images/covers/midnights.jpg', 'Taylor Swift 第十张录音室专辑，以午夜思绪为主题，收录《Anti-Hero》《Lavender Haze》等。', '2022', 188000],
+    ['Starboy', artistIds[4], 'R&B', 'images/covers/starboy.jpg', 'The Weeknd 第三张录音室专辑，与 Daft Punk 合作，收录《Starboy》《I Feel It Coming》等。', '2016', 156000],
+    ['自传', artistIds[5], '摇滚', 'images/covers/zizhuan.jpg', '五月天第九张录音室专辑，记录乐队多年的自传式创作，收录《派对动物》《后来的我们》等。', '2016', 88000],
+    ['永玄大典', artistIds[6], '说唱', 'images/covers/yongxuan.jpg', 'MULA SAKEE 2025 年发行的录音室专辑，以说唱为刃、以华夏文明为墨，收录《风云变幻》《海上钢琴师》《观星》《永玄定鼎》等 20 首作品。', '2025', 205000]
   ];
   const albumIds = albums.map(function (a) {
     return insertAlbum.run(a[0], a[1], a[2], a[3], a[4], a[5], a[6]).lastInsertRowid;
@@ -161,7 +163,8 @@ function wangye_seed() {
     [['浮夸', 287], ['夕阳无限好', 251], ['葡萄成熟时', 258], ['三个人的探戈', 255], ['不良嗜好', 245], ['怕死', 232], ['大个女', 225], ['新美人主义', 215], ['烂', 241], ['16月6日晴', 261]],
     [['Lavender Haze', 202], ['Maroon', 218], ['Anti-Hero', 200], ['Snow on the Beach', 256], ["You're on Your Own, Kid", 194], ['Midnight Rain', 174], ['Question...?', 210], ['Vigilante Shit', 164], ['Bejeweled', 194], ['Labyrinth', 247], ['Karma', 204], ['Sweet Nothing', 188], ['Mastermind', 191]],
     [['Starboy', 230], ['Party Monster', 249], ['False Alarm', 220], ['Reminder', 218], ["Rockin'", 232], ['Secrets', 265], ['True Colors', 206], ['Sidewalks', 231], ['Die for You', 260], ['I Feel It Coming', 269]],
-    [['派对动物', 204], ['最好的一天', 252], ['后来的我们', 286], ['顽固', 236], ['转眼', 260], ['任意门', 306], ['人生有限公司', 253], ['成名在望', 301], ['兄弟', 245], ['如果我们不曾相遇', 276], ['少年他的奇幻漂流', 262], ['终于结束的起点', 279]]
+    [['派对动物', 204], ['最好的一天', 252], ['后来的我们', 286], ['顽固', 236], ['转眼', 260], ['任意门', 306], ['人生有限公司', 253], ['成名在望', 301], ['兄弟', 245], ['如果我们不曾相遇', 276], ['少年他的奇幻漂流', 262], ['终于结束的起点', 279]],
+    [['PRESSURE 333 (Explicit)', 171], ['TIME JETSKII (时空快艇) (Explicit)', 116], ['风云变幻 (Explicit)', 132], ['海上钢琴师 (THE LEGEND OF 1900) (Explicit)', 163], ['观星 (STARGAZING) (Explicit)', 153], ['玄龙兴 扫六合', 115], ["O'3300 (Explicit)", 180], ['会议厅 (CONFERENCE ROOM) (Explicit)', 124], ['THUG LUV', 168], ['云飞扬 (UP NOW) (Explicit)', 178], ['SAINT&SUPERNOVA (圣和超新星) (Explicit)', 162], ['白骨精 (Explicit)', 170], ['MIND FLOW 2077 (心流2077) (Explicit)', 165], ['P WAY (Explicit)', 150], ['ROCK OUT/ONE LIFE (燃尽此生) (Explicit)', 175], ['HELL CARTEL (炼狱盟) (Explicit)', 180], ['风华绝代 (Explicit)', 170], ['血月·漠北大定 (Explicit)', 190], ['MONTANA SYRUP (Explicit)', 160], ['永玄定鼎 (Explicit)', 185]]
   ];
   const insertSong = db.prepare('INSERT INTO wangye_songs(album_id,title,duration,track_no) VALUES(?,?,?,?)');
   albumIds.forEach(function (albumId, i) {
