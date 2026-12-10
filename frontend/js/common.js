@@ -167,6 +167,113 @@
   var wangye_volume = 70;
   try { wangye_volume = Number(localStorage.getItem('wangye_volume') || 70) || 70; } catch (e) { wangye_volume = 70; }
 
+  // 歌词库：收录部分曲目的歌词片段，其余曲目显示“暂无歌词”
+  var wangye_lyricsMap = {
+    '晴天': [
+      '故事的小黄花',
+      '从出生那年就飘着',
+      '童年的荡秋千',
+      '随记忆一直晃到现在',
+      '吹着前奏望着天空',
+      '我想起花瓣试着掉落',
+      '为你翘课的那一天',
+      '花落的那一天',
+      '教室的那一间',
+      '我怎么看不见',
+      '消失的下雨天',
+      '我好想再淋一遍',
+      '没想到失去的勇气我还留着',
+      '好想再问一遍',
+      '你会等待还是离开',
+      '刮风这天我试过握着你手',
+      '但偏偏雨渐渐大到我看你不见',
+      '还要多久我才能在你身边',
+      '等到放晴的那天也许我会比较好一点'
+    ],
+    '以父之名': [
+      '微凉的晨露沾湿黑礼服',
+      '石板路有雾父在低诉',
+      '无奈的觉悟只能更残酷',
+      '一切都为了通往圣堂的路',
+      '吹不散的雾隐没了意图',
+      '谁轻柔踱步停住',
+      '还来不及哭穿过的子弹就带走温度',
+      '我们每个人都有罪',
+      '犯着不同的罪',
+      '我能决定谁对',
+      '谁又该要沉睡',
+      '争论不能解决',
+      '在永无止境的夜',
+      '关掉你的嘴',
+      '唯一的恩惠'
+    ],
+    '浮夸': [
+      '有人问我我就会讲',
+      '但是无人来',
+      '我期待到无奈',
+      '有话要讲得不到装载',
+      '我的心情犹像樽盖等被揭开',
+      '咀巴却在养青苔',
+      '人潮内愈文静',
+      '愈变得不受理睬',
+      '自己要搞出意外',
+      '像突然地高歌',
+      '任何地方也像开四面台',
+      '着最闪的衫',
+      '扮十分感慨',
+      '有人来拍照要记住插袋'
+    ],
+    '多远都要在一起': [
+      '爱能克服远距离',
+      '多远都要在一起',
+      '你已经不再存在我世界里',
+      '请不要离开我的回忆',
+      '想你说爱我的语气',
+      '想你望着我的眼睛',
+      '不想忘记每一刻',
+      '用思念让我们一直前进',
+      '想象你失落的唇印',
+      '想象你失约的旅行',
+      '想象你离开的一刻',
+      '如果我有留下你的勇气'
+    ],
+    'Anti-Hero': [
+      "I have this thing where I get older, but just never wiser",
+      "Midnights become my afternoons",
+      "When my depression works the graveyard shift",
+      "All of the people I've ghosted stand there in the room",
+      "I should not be left to my own devices",
+      "They come with prices and vices",
+      "I end up in crisis",
+      "Tale as old as time",
+      "I wake up screaming from dreaming",
+      "One day I'll watch as you're leaving",
+      "Cause you got tired of my scheming",
+      "For the last time",
+      "It's me, hi, I'm the problem, it's me",
+      "At tea time, everybody agrees"
+    ],
+    'Starboy': [
+      "I'm tryna put you in the worst mood, ah",
+      "P1 cleaner than your church shoes, ah",
+      "Milli point two just to hurt you, ah",
+      "All red Lamb' just to tease you, ah",
+      "None of these toys on lease too, ah",
+      "Made your whole year in a week too, yeah",
+      "Main bitch out your league too, ah",
+      "Side bitch out of your league too, ah",
+      "House so empty, need a centerpiece",
+      "Twenty racks a table cut from ebony",
+      "Cut that ivory into skinny pieces",
+      "Then she clean it with her face, man, I love my baby"
+    ]
+  };
+  var wangye_lyricsTimes = [];
+  var wangye_lyricsKey = '';
+  var wangye_lyricsActive = -1;
+  var wangye_lyricsFollow = true;
+  var wangye_lyricsResumeTimer = null;
+
   function wangye_getNow() {
     try {
       return JSON.parse(localStorage.getItem('wangye_now') || 'null');
@@ -301,6 +408,7 @@
               '<button type="button" data-wangye-fp-more aria-label="更多">' + wangye_icons.more + '</button>' +
             '</div></div>' +
           '<div class="wangye_fp_artist" data-wangye-fp-artist></div></div>' +
+        '<div class="wangye_fp_lyrics" data-wangye-fp-lyricspanel><div class="wangye_fp_lyrics_list" data-wangye-fp-lyricslist></div></div>' +
         '<div class="wangye_fp_progress">' +
           '<input class="wangye_fp_range" type="range" min="0" max="100" value="0" data-wangye-fp-progress aria-label="播放进度">' +
           '<div class="wangye_fp_times"><span data-wangye-fp-cur>0:00</span><span data-wangye-fp-dur>-0:00</span></div></div>' +
@@ -312,7 +420,7 @@
           '<input class="wangye_fp_range" type="range" min="0" max="100" value="70" data-wangye-fp-volume aria-label="音量">' +
           '<span>' + wangye_icons.speakerHigh + '</span></div>' +
         '<div class="wangye_fp_bottom">' +
-          '<button type="button" data-wangye-fp-lyrics aria-label="歌词">' + wangye_icons.lyrics + '</button>' +
+          '<button type="button" data-wangye-fp-lyrics aria-label="歌词" aria-pressed="false">' + wangye_icons.lyrics + '</button>' +
           '<button type="button" data-wangye-fp-airplay aria-label="隔空播放">' + wangye_icons.airplay + '</button>' +
           '<button type="button" data-wangye-fp-queue aria-label="播放队列">' + wangye_icons.queue + '</button></div>' +
       '</div>' +
@@ -352,14 +460,36 @@
       var wangye_track = wangye_currentTrack();
       wangye_fpElapsed = Math.round(Number(wangye_progress.value) / 100 * wangye_trackDuration(wangye_track));
       wangye_paintFullProgress();
+      wangye_syncLyrics();
     });
     wangye_volumeInput.addEventListener('input', function () {
       wangye_volume = Number(wangye_volumeInput.value);
       localStorage.setItem('wangye_volume', String(wangye_volume));
       wangye_paintRange(wangye_volumeInput, wangye_volume);
     });
-    wangye_el.querySelector('[data-wangye-fp-lyrics]').addEventListener('click', function () {
-      wangye_toast('暂无歌词，先听听旋律吧');
+    var wangye_lyricsBtn = wangye_el.querySelector('[data-wangye-fp-lyrics]');
+    wangye_lyricsBtn.addEventListener('click', function () {
+      var wangye_on = !wangye_el.classList.contains('is_lyrics');
+      wangye_el.classList.toggle('is_lyrics', wangye_on);
+      wangye_lyricsBtn.classList.toggle('is_on', wangye_on);
+      wangye_lyricsBtn.setAttribute('aria-pressed', wangye_on ? 'true' : 'false');
+      if (wangye_on) {
+        wangye_lyricsFollow = true;
+        wangye_renderLyrics(wangye_currentTrack());
+        wangye_syncLyrics();
+      }
+    });
+    var wangye_lyricsList = wangye_el.querySelector('[data-wangye-fp-lyricslist]');
+    ['wheel', 'touchstart', 'pointerdown'].forEach(function (evt) {
+      wangye_lyricsList.addEventListener(evt, function () {
+        wangye_lyricsFollow = false;
+        clearTimeout(wangye_lyricsResumeTimer);
+        wangye_lyricsResumeTimer = setTimeout(function () {
+          wangye_lyricsFollow = true;
+          wangye_lyricsActive = -1;
+          wangye_syncLyrics();
+        }, 4000);
+      }, { passive: true });
     });
     wangye_el.querySelector('[data-wangye-fp-airplay]').addEventListener('click', function () {
       wangye_toast('正在查找附近的隔空播放设备（演示）');
@@ -405,6 +535,51 @@
     wangye_paintFull();
   }
 
+  function wangye_renderLyrics(track) {
+    if (!wangye_fpEl || !track) return;
+    var wangye_list = wangye_fpEl.querySelector('[data-wangye-fp-lyricslist]');
+    var wangye_key = track.id + '|' + track.title;
+    if (wangye_key === wangye_lyricsKey) return;
+    wangye_lyricsKey = wangye_key;
+    wangye_lyricsActive = -1;
+    var wangye_lines = wangye_lyricsMap[track.title] || null;
+    if (!wangye_lines) {
+      wangye_list.innerHTML = '<p class="wangye_fp_lyricempty">这首歌暂无歌词<span>先听听旋律吧</span></p>';
+      wangye_lyricsTimes = [];
+      return;
+    }
+    var wangye_dur = wangye_trackDuration(track);
+    wangye_lyricsTimes = wangye_lines.map(function (line, i) {
+      return Math.round(wangye_dur * (i + 1) / (wangye_lines.length + 1));
+    });
+    wangye_list.innerHTML = wangye_lines.map(function (line, i) {
+      return '<p class="wangye_fp_line" data-wangye-line="' + i + '">' + wangye_escape(line) + '</p>';
+    }).join('');
+    wangye_list.scrollTop = 0;
+    wangye_lyricsFollow = true;
+  }
+
+  function wangye_syncLyrics() {
+    if (!wangye_fpEl || !wangye_fpEl.classList.contains('is_lyrics')) return;
+    var wangye_list = wangye_fpEl.querySelector('[data-wangye-fp-lyricslist]');
+    var wangye_lines = wangye_list.querySelectorAll('[data-wangye-line]');
+    if (!wangye_lines.length || !wangye_lyricsTimes.length) return;
+    var wangye_idx = 0;
+    for (var i = 0; i < wangye_lyricsTimes.length; i++) {
+      if (wangye_fpElapsed >= wangye_lyricsTimes[i]) wangye_idx = i;
+    }
+    if (wangye_idx === wangye_lyricsActive) return;
+    wangye_lyricsActive = wangye_idx;
+    wangye_lines.forEach(function (line, i) {
+      line.classList.toggle('is_on', i === wangye_idx);
+    });
+    if (wangye_lyricsFollow) {
+      var wangye_active = wangye_lines[wangye_idx];
+      var wangye_top = wangye_active.offsetTop - wangye_list.clientHeight / 2 + wangye_active.offsetHeight / 2;
+      wangye_list.scrollTo({ top: Math.max(0, wangye_top), behavior: 'smooth' });
+    }
+  }
+
   function wangye_paintFullProgress() {
     if (!wangye_fpEl) return;
     var wangye_track = wangye_currentTrack();
@@ -439,6 +614,10 @@
     wangye_volumeInput.value = wangye_volume;
     wangye_paintRange(wangye_volumeInput, wangye_volume);
     wangye_paintFullProgress();
+    if (wangye_fpEl.classList.contains('is_lyrics')) {
+      wangye_renderLyrics(wangye_track);
+      wangye_syncLyrics();
+    }
   }
 
   function wangye_renderQueueList() {
@@ -488,6 +667,7 @@
         return;
       }
       wangye_paintFullProgress();
+      wangye_syncLyrics();
     }, 1000);
   }
 
