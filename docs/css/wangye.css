@@ -1,0 +1,738 @@
+/* 作者：王烨　学号：24001010613　班级：计算机24006　时间：2026-12-07
+   功能：Apple Music 原版风格公共样式（浅色前台 + 深色后台 + 全屏播放器）
+   命名：所有类名、变量、id 均以姓名拼音 wangye_ 开头 */
+:root{
+  --wangye_bg:#fff;
+  --wangye_panel:#f2f2f7;
+  --wangye_panel2:#ececf1;
+  --wangye_line:#e2e2e7;
+  --wangye_text:#1c1c1e;
+  --wangye_muted:#8e8e93;
+  --wangye_red:#fa2d48;
+  --wangye_red_dim:#d81f39;
+  --wangye_radius:14px;
+  --wangye_bar:74px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  background:var(--wangye_bg);
+  color:var(--wangye_text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:15px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+
+/* 页面骨架：手机宽度居中 */
+.wangye_shell{
+  position:relative;max-width:480px;min-height:100vh;margin:0 auto;
+  background:var(--wangye_bg);padding-bottom:200px;overflow-x:hidden;
+}
+.wangye_shell--plain{padding-bottom:32px}
+
+/* 顶部栏 */
+.wangye_header{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;
+  padding:16px 18px 8px;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);
+}
+.wangye_header_title{flex:1;min-width:0;font-size:31px;font-weight:800;letter-spacing:-.6px;line-height:1.15}
+.wangye_header_sub{font-size:12px;color:var(--wangye_muted);font-weight:400;letter-spacing:0}
+.wangye_header_actions{display:flex;align-items:center;gap:10px;flex:none}
+.wangye_avatar_btn{
+  width:36px;height:36px;border-radius:50%;flex:none;
+  background:linear-gradient(135deg,#b18cff,#7c3aed);color:#fff;
+  font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 10px rgba(124,58,237,.35);
+  transition:transform .2s ease;
+}
+.wangye_avatar_btn:active{transform:scale(.94)}
+.wangye_icon_btn{
+  width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--wangye_panel);color:var(--wangye_text);
+  transition:background .25s ease,transform .25s ease;
+}
+.wangye_icon_btn:hover{background:#e5e5ea}
+.wangye_icon_btn:active{transform:scale(.94)}
+.wangye_icon_btn svg{width:19px;height:19px}
+
+/* 内容区 */
+.wangye_main{padding:4px 18px 24px}
+.wangye_section{margin-top:28px}
+.wangye_section_head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.wangye_section_title{font-size:22px;font-weight:800;letter-spacing:-.3px}
+.wangye_section_more{font-size:13px;color:var(--wangye_red);white-space:nowrap}
+.wangye_section_more:hover{color:var(--wangye_red_dim)}
+
+/* 横向滚动卡片 */
+.wangye_scroller{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.wangye_scroller::-webkit-scrollbar{display:none}
+.wangye_scroller .wangye_album{flex:0 0 120px;width:120px}
+.wangye_scroller--large .wangye_album{flex:0 0 47%;width:47%}
+.wangye_scroller--large .wangye_album_name{font-size:15px}
+.wangye_scroller--large .wangye_album_artist{font-size:12.5px}
+.wangye_carousel_labels{
+  display:flex;justify-content:space-between;font-size:12px;color:var(--wangye_muted);
+  margin:2px 2px 8px;
+}
+.wangye_carousel--peek .wangye_carousel_track{gap:12px}
+.wangye_carousel--peek .wangye_slide{flex:0 0 84%}
+.wangye_carousel--peek .wangye_slide_art{height:380px}
+.wangye_carousel--peek .wangye_slide_big{font-size:28px}
+
+/* 专辑卡 */
+.wangye_album{display:block;transition:transform .28s ease}
+.wangye_album:hover{transform:translateY(-3px)}
+.wangye_album_cover{
+  position:relative;width:100%;aspect-ratio:1/1;border-radius:9px;overflow:hidden;
+  background:var(--wangye_panel2);box-shadow:0 5px 16px rgba(0,0,0,.14);
+}
+.wangye_album_cover img{width:100%;height:100%;object-fit:cover}
+.wangye_album_cover::after{
+  content:"";position:absolute;inset:0;border-radius:9px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);
+}
+.wangye_album_name{margin-top:7px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wangye_album_artist{font-size:12px;color:var(--wangye_muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 双列网格 */
+.wangye_grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+
+/* 首屏大 banner（关于页） */
+.wangye_hero{position:relative;border-radius:14px;overflow:hidden;margin-top:8px}
+.wangye_hero img{width:100%;height:190px;object-fit:cover;display:block}
+.wangye_hero_mask{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:16px;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.75));
+}
+.wangye_hero_kicker{font-size:11px;letter-spacing:2px;color:#ffb3c0}
+.wangye_hero_title{font-size:22px;font-weight:700;margin:4px 0 2px;color:#fff}
+.wangye_hero_desc{font-size:12px;color:#d8d8dd}
+
+/* 顶部编辑精选轮播（大卡片） */
+.wangye_carousel{position:relative;overflow:hidden;border-radius:14px;min-height:320px;background:var(--wangye_panel2)}
+.wangye_carousel_track{display:flex;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.wangye_slide{flex:0 0 100%;position:relative}
+.wangye_slide_art{position:relative;height:320px;overflow:hidden;border-radius:14px;background:#111}
+.wangye_slide_art img{width:100%;height:100%;object-fit:cover}
+.wangye_slide_logo{
+  position:absolute;top:13px;right:16px;font-family:Georgia,"Times New Roman",serif;
+  font-size:15px;font-style:italic;font-weight:700;color:#fff;
+  text-shadow:0 1px 8px rgba(0,0,0,.45);
+}
+.wangye_slide_big{
+  position:absolute;left:18px;right:18px;top:46%;transform:translateY(-50%);
+  text-align:center;font-size:31px;font-weight:800;letter-spacing:-.5px;color:#fff;
+  text-shadow:0 2px 18px rgba(0,0,0,.4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.wangye_slide_info{
+  position:absolute;left:0;right:0;bottom:0;padding:52px 16px 14px;
+  background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.68));color:#fff;
+}
+.wangye_slide_title{font-size:13px;font-weight:700;color:#fff}
+.wangye_slide_sub{
+  font-size:12px;color:rgba(255,255,255,.86);margin-top:2px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.wangye_dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.wangye_dot{width:6px;height:6px;border-radius:50%;background:#d1d1d6;transition:all .3s ease}
+.wangye_dot.is_on{width:18px;border-radius:3px;background:var(--wangye_red)}
+
+/* 分类胶囊 */
+.wangye_chips{display:flex;gap:9px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.wangye_chips::-webkit-scrollbar{display:none}
+.wangye_chip{
+  flex:none;padding:8px 16px;border-radius:999px;background:var(--wangye_panel);
+  font-size:13px;color:var(--wangye_text);border:1px solid transparent;transition:all .25s ease;
+}
+.wangye_chip:hover{background:var(--wangye_panel2)}
+.wangye_chip.is_on{background:var(--wangye_text);color:#fff;border-color:var(--wangye_text)}
+
+/* 列表行（歌曲 / 设置 / 资料库入口） */
+.wangye_row{
+  display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--wangye_line);
+}
+.wangye_row:last-child{border-bottom:0}
+.wangye_row_cover{width:46px;height:46px;border-radius:8px;overflow:hidden;flex:none;background:var(--wangye_panel2)}
+.wangye_row_cover img{width:100%;height:100%;object-fit:cover}
+.wangye_row_body{flex:1;min-width:0}
+.wangye_row_title{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wangye_row_sub{font-size:12px;color:var(--wangye_muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wangye_row_tail{font-size:12px;color:var(--wangye_muted);flex:none}
+.wangye_row_play{
+  width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  background:var(--wangye_panel);color:var(--wangye_text);transition:background .25s ease,color .25s ease;
+}
+.wangye_row_play:hover{background:var(--wangye_red);color:#fff}
+.wangye_row_play svg{width:14px;height:14px}
+.wangye_row_icon{width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--wangye_red)}
+.wangye_row_icon svg{width:22px;height:22px}
+.wangye_row_chevron{flex:none;display:flex;color:#c7c7cc}
+.wangye_row_chevron svg{width:16px;height:16px}
+
+/* 按钮 */
+.wangye_btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:13px 18px;border-radius:12px;font-size:15px;font-weight:600;
+  background:var(--wangye_red);color:#fff;transition:transform .2s ease,background .2s ease;
+}
+.wangye_btn:hover{background:#ff4258}
+.wangye_btn:active{transform:scale(.98)}
+.wangye_btn--ghost{background:var(--wangye_panel);color:var(--wangye_text)}
+.wangye_btn--ghost:hover{background:var(--wangye_panel2)}
+.wangye_btn--sm{width:auto;padding:8px 16px;font-size:13px;border-radius:999px}
+
+/* 表单 */
+.wangye_form{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.wangye_field label{display:block;font-size:12px;color:var(--wangye_muted);margin-bottom:6px;letter-spacing:.5px}
+.wangye_input{
+  width:100%;padding:13px 14px;border-radius:11px;background:var(--wangye_panel);
+  border:1px solid transparent;outline:none;transition:border-color .2s ease,background .2s ease;
+}
+.wangye_input:focus{border-color:var(--wangye_red);background:#fff}
+.wangye_input::placeholder{color:#a9a9b0}
+.wangye_err{font-size:12px;color:#ff3b30;min-height:16px}
+.wangye_form_tip{font-size:12px;color:var(--wangye_muted);text-align:center;margin-top:4px}
+.wangye_form_tip a{color:var(--wangye_red)}
+
+/* 提示条 */
+.wangye_toast{
+  position:fixed;left:50%;bottom:180px;transform:translate(-50%,16px);
+  max-width:82vw;padding:10px 18px;border-radius:999px;background:rgba(28,28,30,.9);
+  color:#fff;font-size:13px;opacity:0;pointer-events:none;transition:all .28s ease;z-index:99;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);backdrop-filter:blur(10px);
+}
+.wangye_toast.is_show{opacity:1;transform:translate(-50%,0)}
+
+/* 空状态 / 加载 */
+.wangye_empty{padding:46px 0;text-align:center;color:var(--wangye_muted);font-size:13px}
+.wangye_loading{
+  width:26px;height:26px;margin:36px auto;border-radius:50%;
+  border:2px solid #e0e0e5;border-top-color:var(--wangye_red);animation:wangye_spin .8s linear infinite;
+}
+@keyframes wangye_spin{to{transform:rotate(360deg)}}
+
+/* 悬浮底栏：首页 / 新发现 / 广播 / 资料库 + 搜索按钮 */
+.wangye_tabbar_wrap{
+  position:fixed;left:50%;bottom:0;transform:translateX(-50%);
+  width:100%;max-width:480px;z-index:30;display:flex;align-items:center;gap:10px;
+  padding:0 14px calc(12px + env(safe-area-inset-bottom));
+}
+.wangye_tabbar{
+  flex:1;height:58px;display:flex;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(20px);border-radius:29px;box-shadow:0 8px 30px rgba(0,0,0,.14);
+}
+.wangye_tab{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:10px;color:var(--wangye_text);transition:color .2s ease;
+}
+.wangye_tab svg{width:23px;height:23px}
+.wangye_tab.is_on{color:var(--wangye_red)}
+.wangye_tab:hover{color:var(--wangye_red)}
+.wangye_search_fab{
+  width:58px;height:58px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(20px);
+  box-shadow:0 8px 30px rgba(0,0,0,.14);color:var(--wangye_text);
+  transition:color .2s ease,transform .2s ease;
+}
+.wangye_search_fab:hover{color:var(--wangye_red)}
+.wangye_search_fab:active{transform:scale(.94)}
+.wangye_search_fab.is_on{color:var(--wangye_red)}
+.wangye_search_fab svg{width:24px;height:24px}
+
+/* 详情页 */
+.wangye_detail_head{display:flex;flex-direction:column;align-items:center;padding:6px 0 18px;text-align:center}
+.wangye_detail_cover{
+  width:62%;max-width:240px;aspect-ratio:1/1;border-radius:12px;overflow:hidden;
+  box-shadow:0 16px 40px rgba(0,0,0,.2);
+}
+.wangye_detail_title{font-size:23px;font-weight:800;letter-spacing:-.3px;margin-top:16px}
+.wangye_detail_meta{font-size:12.5px;color:var(--wangye_muted);margin-top:4px}
+.wangye_detail_actions{display:flex;gap:10px;margin-top:14px}
+.wangye_tag{
+  display:inline-block;font-size:11px;padding:3px 10px;border-radius:999px;
+  background:var(--wangye_panel);color:#48484a;margin:0 4px 6px 0;
+}
+.wangye_para{font-size:14px;color:#3a3a3c;line-height:1.75}
+
+/* 个人中心 */
+.wangye_profile_head{display:flex;align-items:center;gap:14px;padding:10px 0 18px}
+.wangye_avatar{
+  width:62px;height:62px;border-radius:50%;flex:none;
+  background:linear-gradient(135deg,#b18cff,#7c3aed);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;
+}
+.wangye_profile_name{font-size:19px;font-weight:700}
+.wangye_profile_sub{font-size:12px;color:var(--wangye_muted);margin-top:2px}
+.wangye_stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 4px}
+.wangye_stat{background:var(--wangye_panel);border-radius:12px;padding:12px 10px;text-align:center}
+.wangye_stat_num{font-size:19px;font-weight:700}
+.wangye_stat_label{font-size:11px;color:var(--wangye_muted);margin-top:2px}
+
+/* 搜索 */
+.wangye_searchbar{
+  display:flex;align-items:center;gap:10px;background:var(--wangye_panel);
+  border-radius:11px;padding:10px 14px;
+}
+.wangye_searchbar svg{width:17px;height:17px;color:var(--wangye_muted);flex:none}
+.wangye_searchbar input{flex:1;background:none;border:0;outline:none;font-size:14.5px}
+.wangye_history{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.wangye_history_item{
+  font-size:12.5px;padding:6px 13px;border-radius:999px;background:var(--wangye_panel);color:#3a3a3c;
+}
+.wangye_history_item:hover{background:var(--wangye_panel2)}
+.wangye_result_sub{font-size:13px;font-weight:600;color:var(--wangye_muted);margin:2px 0 4px}
+
+/* 搜索页：分类卡片 + 底部悬浮搜索框 */
+.wangye_search_page .wangye_shell{padding-bottom:280px}
+.wangye_search_page .wangye_search_fab{display:none}
+.wangye_search_page .wangye_player{bottom:calc(152px + env(safe-area-inset-bottom))}
+.wangye_search_page .wangye_toast{bottom:230px}
+.wangye_search_float{
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  width:calc(100% - 28px);max-width:452px;height:50px;display:flex;align-items:center;gap:10px;
+  padding:0 14px;border-radius:25px;background:rgba(255,255,255,.95);backdrop-filter:blur(20px);
+  box-shadow:0 8px 30px rgba(0,0,0,.14);z-index:31;
+}
+.wangye_search_float svg{width:18px;height:18px;color:var(--wangye_muted);flex:none}
+.wangye_search_float input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:15px}
+.wangye_cat_grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wangye_cat_card{
+  position:relative;height:96px;border-radius:12px;overflow:hidden;padding:13px;
+  display:flex;align-items:flex-end;color:#fff;text-align:left;
+  box-shadow:0 5px 16px rgba(0,0,0,.14);transition:transform .2s ease;
+}
+.wangye_cat_card:active{transform:scale(.97)}
+.wangye_cat_card span{position:relative;z-index:2;font-size:16px;font-weight:700;letter-spacing:-.2px}
+.wangye_cat_card svg{
+  position:absolute;right:-8px;bottom:-12px;width:86px;height:86px;opacity:.2;color:#fff;z-index:1;
+}
+.wangye_cat_card--pink{background:linear-gradient(135deg,#ff6b9d,#e6325f)}
+.wangye_cat_card--red{background:linear-gradient(135deg,#ff4b4b,#b3122f)}
+.wangye_cat_card--purple{background:linear-gradient(135deg,#8e5cf7,#5b2bd1)}
+.wangye_cat_card--blue{background:linear-gradient(135deg,#5b8def,#3b4fd8)}
+.wangye_cat_card--green{background:linear-gradient(135deg,#2bb673,#0f7a4d)}
+.wangye_cat_card--dark{background:linear-gradient(135deg,#3a3a3e,#1c1c1e)}
+
+/* AI 音乐助手聊天页 */
+.wangye_chat_shell{padding-bottom:170px}
+.wangye_chat{padding:6px 0 10px}
+.wangye_msg{display:flex;margin-top:14px}
+.wangye_msg--user{justify-content:flex-end}
+.wangye_msg_bubble{max-width:82%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.6;word-break:break-word}
+.wangye_msg--ai .wangye_msg_bubble{background:var(--wangye_panel);color:var(--wangye_text);border-bottom-left-radius:6px}
+.wangye_msg--user .wangye_msg_bubble{background:var(--wangye_red);color:#fff;border-bottom-right-radius:6px}
+.wangye_chat_typing{display:inline-flex;gap:4px;align-items:center;padding:5px 2px}
+.wangye_chat_typing i{width:6px;height:6px;border-radius:50%;background:var(--wangye_muted);animation:wangye_typing 1.2s ease-in-out infinite}
+.wangye_chat_typing i:nth-child(2){animation-delay:.15s}
+.wangye_chat_typing i:nth-child(3){animation-delay:.3s}
+@keyframes wangye_typing{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.wangye_ai_albums{display:flex;gap:10px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.wangye_ai_albums::-webkit-scrollbar{display:none}
+.wangye_ai_album{flex:0 0 88px;width:88px}
+.wangye_ai_album img{width:88px;height:88px;border-radius:8px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.wangye_ai_album_name{font-size:12px;font-weight:600;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wangye_ai_album_sub{font-size:10.5px;color:var(--wangye_muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wangye_chat_bar{
+  position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  width:calc(100% - 28px);max-width:452px;z-index:31;display:flex;flex-direction:column;gap:10px;
+}
+.wangye_chat_chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.wangye_chat_chips::-webkit-scrollbar{display:none}
+.wangye_chat_chip{
+  flex:none;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.95);
+  border:1px solid var(--wangye_line);font-size:12.5px;box-shadow:0 2px 8px rgba(0,0,0,.06);
+  transition:background .2s ease;
+}
+.wangye_chat_chip:hover{background:var(--wangye_panel)}
+.wangye_chat_input{
+  display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:26px;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(20px);box-shadow:0 8px 30px rgba(0,0,0,.16);
+}
+.wangye_chat_input input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:15px}
+.wangye_chat_send{
+  width:38px;height:38px;border-radius:50%;flex:none;background:var(--wangye_red);color:#fff;
+  display:flex;align-items:center;justify-content:center;transition:transform .2s ease,opacity .2s ease;
+}
+.wangye_chat_send:hover{background:#ff4258}
+.wangye_chat_send:active{transform:scale(.92)}
+.wangye_chat_send:disabled{opacity:.4;cursor:default}
+.wangye_chat_send svg{width:18px;height:18px}
+.wangye_chat_page .wangye_toast{bottom:150px}
+
+/* 资料库页 */
+.wangye_lib_hero{text-align:center;padding:4px 0 20px}
+.wangye_lib_hero img{
+  width:150px;height:150px;border-radius:10px;object-fit:cover;margin:0 auto;
+  box-shadow:0 12px 30px rgba(0,0,0,.18);
+}
+.wangye_lib_hero_name{margin-top:10px;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wangye_lib_nav{margin-top:4px}
+
+/* 新发现 / 广播 大卡片 */
+.wangye_feature_card{position:relative;display:block;border-radius:14px;overflow:hidden;background:#111;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.wangye_feature_card img{width:100%;height:210px;object-fit:cover}
+.wangye_feature_card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.62))}
+.wangye_feature_badge{
+  position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;
+  padding:5px 10px;border-radius:8px;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);
+  color:#fff;font-size:11px;letter-spacing:.2px;
+}
+.wangye_feature_badge svg{width:13px;height:13px}
+.wangye_feature_text{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;color:#fff}
+.wangye_feature_title{font-size:19px;font-weight:700;letter-spacing:-.2px}
+.wangye_feature_sub{font-size:12px;color:rgba(255,255,255,.82);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Tap 100 风格热门卡 */
+.wangye_tap_card{position:relative;display:block;border-radius:10px;overflow:hidden;background:#111;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.wangye_tap_card img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.wangye_tap_card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,60,80,.12),rgba(0,0,0,.12))}
+.wangye_tap_logo{position:absolute;top:9px;right:10px;z-index:2;font-family:Georgia,serif;font-style:italic;font-size:11px;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.4)}
+.wangye_tap_badge{position:absolute;top:9px;left:10px;z-index:2;font-size:10px;font-weight:600;color:#fff;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.35)}
+.wangye_tap_bottom{position:absolute;left:10px;right:10px;bottom:9px;z-index:2;color:#fff;font-size:11px;font-weight:600;line-height:1.3}
+.wangye_tap_bottom span{display:block;font-size:9px;font-weight:400;color:rgba(255,255,255,.8);margin-top:1px}
+.wangye_card_name{margin-top:7px;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wangye_card_sub{font-size:11.5px;color:var(--wangye_muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 后台（深色） */
+body.wangye_admin_page{
+  --wangye_bg:#0e0e11;
+  --wangye_panel:#16161a;
+  --wangye_panel2:#202025;
+  --wangye_line:#2b2b30;
+  --wangye_text:#f5f5f7;
+  --wangye_muted:#9a9aa2;
+  background:#0e0e11;color:#f5f5f7;
+}
+.wangye_admin{max-width:1180px;margin:0 auto;padding:24px 20px 60px;min-height:100vh}
+body.wangye_admin_dashboard:not(.is_ready) .wangye_admin{visibility:hidden}
+.wangye_admin_loading{
+  position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px;
+  background:#0e0e11;color:#9a9aa2;font-size:13px;
+}
+.wangye_admin_loading .wangye_loading{margin:0}
+.wangye_admin_top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.wangye_admin_title{font-size:22px;font-weight:700}
+.wangye_admin_sub{font-size:12px;color:var(--wangye_muted)}
+.wangye_admin_grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:22px}
+.wangye_admin_stat{background:var(--wangye_panel);border:1px solid var(--wangye_line);border-radius:14px;padding:16px}
+.wangye_admin_stat_num{font-size:26px;font-weight:700;margin-top:4px}
+.wangye_admin_stat_label{font-size:12px;color:var(--wangye_muted)}
+.wangye_admin_panel{background:var(--wangye_panel);border:1px solid var(--wangye_line);border-radius:16px;padding:18px;margin-bottom:18px}
+.wangye_admin_panel_head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.wangye_toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.wangye_toolbar .wangye_input{padding:9px 12px;font-size:13px;width:190px}
+.wangye_table_wrap{overflow-x:auto}
+.wangye_table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.wangye_table th,.wangye_table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--wangye_line);white-space:nowrap}
+.wangye_table th{color:var(--wangye_muted);font-weight:500;font-size:12px}
+.wangye_table tbody tr:hover{background:#17171a}
+.wangye_table img{width:34px;height:34px;border-radius:6px;object-fit:cover}
+.wangye_pager{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:14px;font-size:13px;color:var(--wangye_muted)}
+.wangye_pager button{padding:6px 12px;border-radius:8px;background:var(--wangye_panel2);font-size:13px}
+.wangye_pager button:disabled{opacity:.4;cursor:not-allowed}
+.wangye_link_btn{color:var(--wangye_red);font-size:12.5px}
+.wangye_link_btn:hover{text-decoration:underline}
+body.wangye_admin_page .wangye_chip.is_on{background:var(--wangye_red);border-color:var(--wangye_red);color:#fff}
+body.wangye_admin_page .wangye_input:focus{background:#26262b;border-color:var(--wangye_red)}
+
+/* 弹窗 */
+.wangye_modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
+.wangye_modal.is_show{display:flex}
+.wangye_modal_box{
+  width:100%;max-width:420px;max-height:86vh;overflow:auto;background:#fff;border-radius:16px;
+  padding:20px;border:1px solid var(--wangye_line);box-shadow:0 24px 60px rgba(0,0,0,.3);
+}
+body.wangye_admin_page .wangye_modal_box{background:#1a1a1d}
+.wangye_modal_title{font-size:17px;font-weight:700;margin-bottom:14px}
+.wangye_modal_actions{display:flex;gap:10px;margin-top:18px}
+
+/* 图表 */
+.wangye_chart{width:100%;height:220px;display:block}
+
+/* 页脚 */
+.wangye_footer_note{
+  margin-top:34px;padding-top:18px;border-top:1px solid var(--wangye_line);
+  font-size:11.5px;color:var(--wangye_muted);text-align:center;line-height:1.9;
+}
+
+/* 动画 */
+.wangye_fadeup{animation:wangye_fadeup .5s ease both}
+@keyframes wangye_fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wangye_breath{animation:wangye_breath 2.6s ease-in-out infinite}
+@keyframes wangye_breath{0%,100%{box-shadow:0 8px 22px rgba(250,45,72,.16)}50%{box-shadow:0 12px 32px rgba(250,45,72,.36)}}
+.wangye_pulse{animation:wangye_pulse 1.8s ease-in-out infinite}
+@keyframes wangye_pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* 骨架屏 */
+.wangye_skel{
+  background:linear-gradient(90deg,#ececf1 25%,#f8f8fb 50%,#ececf1 75%);
+  background-size:200% 100%;animation:wangye_shimmer 1.25s ease-in-out infinite;
+}
+@keyframes wangye_shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.wangye_skel_grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+.wangye_skel_card_cover{width:100%;aspect-ratio:1/1;border-radius:9px}
+.wangye_skel_line{height:12px;margin-top:8px;border-radius:6px}
+.wangye_skel_line--short{width:58%}
+.wangye_skel_row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--wangye_line)}
+.wangye_skel_row:last-child{border-bottom:0}
+.wangye_skel_row_cover{width:46px;height:46px;border-radius:8px;flex:none}
+.wangye_skel_row_body{flex:1;min-width:0}
+.wangye_skel_row_body .wangye_skel_line:first-child{margin-top:0}
+
+/* 迷你播放条（悬浮胶囊，始终显示） */
+.wangye_player{
+  position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));
+  transform:translate(-50%,14px);width:calc(100% - 28px);max-width:452px;height:58px;
+  display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:29px;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(20px);
+  box-shadow:0 8px 30px rgba(0,0,0,.16);z-index:29;
+  opacity:0;pointer-events:none;transition:opacity .28s ease,transform .28s ease;
+}
+.wangye_player.is_show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.wangye_player_cover{
+  width:42px;height:42px;border-radius:10px;overflow:hidden;flex:none;
+  background:var(--wangye_panel);display:flex;align-items:center;justify-content:center;color:var(--wangye_muted);
+}
+.wangye_player_cover img{width:100%;height:100%;object-fit:cover}
+.wangye_player_cover svg{width:20px;height:20px}
+.wangye_player_body{flex:1;min-width:0;cursor:pointer}
+.wangye_player_title{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wangye_player_sub{font-size:11.5px;color:var(--wangye_muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wangye_player_btn{
+  width:36px;height:36px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  color:var(--wangye_text);transition:background .2s ease,transform .2s ease;
+}
+.wangye_player_btn:hover{background:var(--wangye_panel)}
+.wangye_player_btn:active{transform:scale(.9)}
+.wangye_player_btn:disabled{opacity:.3;cursor:default}
+.wangye_player_btn:disabled:hover{background:none}
+.wangye_player_btn svg{width:20px;height:20px}
+body.wangye_has_player .wangye_shell{padding-bottom:200px}
+body.wangye_has_player .wangye_toast{bottom:180px}
+
+/* 主页：音乐回忆卡与 AI 入口 */
+.wangye_memory_card{
+  position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+  height:200px;border-radius:14px;padding:20px;color:#fff;overflow:hidden;
+  background:linear-gradient(135deg,#ffb347,#ff5e62 55%,#d81f39);
+  box-shadow:0 10px 28px rgba(216,31,57,.22);
+}
+.wangye_memory_card::after{
+  content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;
+  border-radius:50%;background:rgba(255,255,255,.16);
+}
+.wangye_memory_kicker{font-size:11px;letter-spacing:1px;opacity:.85}
+.wangye_memory_title{font-size:22px;font-weight:700;margin-top:4px}
+.wangye_memory_sub{font-size:12px;opacity:.85;margin-top:4px}
+.wangye_ai_banner{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px;border-radius:14px;background:var(--wangye_panel);border:1px solid var(--wangye_line);
+}
+.wangye_ai_banner_title{font-size:15px;font-weight:700}
+.wangye_ai_banner_sub{font-size:12px;color:var(--wangye_muted);margin-top:2px}
+.wangye_ai_banner > span{font-size:13px;color:var(--wangye_red);flex:none}
+
+/* 全屏播放器（点击迷你播放条展开） */
+.wangye_fp{
+  position:fixed;inset:0;z-index:120;display:flex;justify-content:center;
+  background:#111;opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .32s ease,visibility .32s ease;
+}
+.wangye_fp.is_show{opacity:1;visibility:visible;pointer-events:auto}
+.wangye_fp_bg{
+  position:absolute;inset:-12%;background-size:cover;background-position:center;
+  filter:blur(42px) saturate(1.45) brightness(.82);transform:scale(1.12);
+}
+.wangye_fp_bg::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.18)}
+.wangye_fp_shell{
+  position:relative;z-index:1;width:100%;max-width:480px;height:100%;
+  display:flex;flex-direction:column;padding:8px 26px calc(22px + env(safe-area-inset-bottom));
+  overflow-y:auto;scrollbar-width:none;
+}
+.wangye_fp_shell::-webkit-scrollbar{display:none}
+.wangye_fp_handle{
+  width:84px;height:28px;padding:0;border-radius:9px;flex:none;cursor:pointer;
+  background:transparent;margin:2px auto 6px;position:relative;
+}
+.wangye_fp_handle::before{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:42px;height:5px;border-radius:3px;background:rgba(255,255,255,.55);
+  transition:background .2s ease,width .2s ease;
+}
+.wangye_fp_handle:hover::before{background:rgba(255,255,255,.85);width:52px}
+.wangye_fp_handle:active::before{background:#fff}
+.wangye_fp_art{
+  width:100%;aspect-ratio:1/1;flex:none;border-radius:9px;overflow:hidden;
+  background:rgba(255,255,255,.12);box-shadow:0 24px 60px rgba(0,0,0,.4);
+}
+.wangye_fp_art img{width:100%;height:100%;object-fit:cover}
+.wangye_fp_info{margin-top:24px}
+.wangye_fp_titlerow{display:flex;align-items:center;gap:12px}
+.wangye_fp_title{flex:1;min-width:0;font-size:22px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wangye_fp_tools{display:flex;gap:10px;flex:none}
+.wangye_fp_tools button{
+  width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.16);color:#fff;transition:background .2s ease,transform .2s ease;
+}
+.wangye_fp_tools button:hover{background:rgba(255,255,255,.26)}
+.wangye_fp_tools button:active{transform:scale(.92)}
+.wangye_fp_tools svg{width:17px;height:17px}
+.wangye_fp_tools .is_liked{color:#ffd60a}
+.wangye_fp_artist{font-size:15px;color:rgba(255,255,255,.66);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 歌词面板：点击左下角歌词按钮显示，可自动跟随与手动滚动 */
+.wangye_fp_lyrics{
+  display:none;flex:1;min-height:0;margin:14px 0 2px;position:relative;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 13%,#000 87%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 13%,#000 87%,transparent 100%);
+}
+.wangye_fp.is_lyrics .wangye_fp_art{display:none}
+.wangye_fp.is_lyrics .wangye_fp_lyrics{display:block}
+.wangye_fp.is_lyrics .wangye_fp_shell{overflow:hidden}
+.wangye_fp.is_lyrics .wangye_fp_bottom{margin-top:0}
+.wangye_fp_lyrics_list{
+  position:absolute;inset:0;overflow-y:auto;padding:36% 2px;
+  scrollbar-width:none;scroll-behavior:smooth;
+}
+.wangye_fp_lyrics_list::-webkit-scrollbar{display:none}
+.wangye_fp_line{
+  margin:0 0 20px;font-size:26px;line-height:1.34;font-weight:700;letter-spacing:.2px;
+  color:rgba(255,255,255,.36);transition:color .3s ease,transform .3s ease;
+}
+.wangye_fp_line.is_on{color:#fff;transform:scale(1.015)}
+.wangye_fp_lyricempty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:8px;
+  font-size:16px;color:rgba(255,255,255,.82);text-align:center;
+}
+.wangye_fp_lyricempty span{font-size:12.5px;color:rgba(255,255,255,.5)}
+.wangye_fp_bottom button.is_on{background:rgba(255,255,255,.22);border-radius:50%;color:#fff}
+.wangye_fp_progress{margin-top:22px}
+.wangye_fp_range{
+  -webkit-appearance:none;appearance:none;display:block;width:100%;height:4px;border-radius:2px;
+  background:rgba(255,255,255,.28);outline:none;margin:8px 0;cursor:pointer;
+}
+.wangye_fp_range::-webkit-slider-thumb{
+  -webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;
+  box-shadow:0 0 6px rgba(0,0,0,.3);cursor:pointer;
+}
+.wangye_fp_range::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
+.wangye_fp_times{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.72);margin-top:2px}
+.wangye_fp_controls{display:flex;align-items:center;justify-content:center;gap:54px;margin-top:22px}
+.wangye_fp_ctrl{
+  width:52px;height:52px;display:flex;align-items:center;justify-content:center;
+  color:#fff;transition:transform .2s ease,opacity .2s ease;
+}
+.wangye_fp_ctrl:hover{opacity:.85}
+.wangye_fp_ctrl:active{transform:scale(.9)}
+.wangye_fp_ctrl svg{width:30px;height:30px}
+.wangye_fp_ctrl--play{width:66px;height:66px}
+.wangye_fp_ctrl--play svg{width:44px;height:44px}
+.wangye_fp_volume{display:flex;align-items:center;gap:12px;margin-top:20px}
+.wangye_fp_volume span{display:flex;color:rgba(255,255,255,.72)}
+.wangye_fp_volume svg{width:16px;height:16px}
+.wangye_fp_volume .wangye_fp_range{flex:1;margin:0}
+.wangye_fp_bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:auto;padding-top:24px;color:rgba(255,255,255,.8);
+}
+.wangye_fp_bottom button{
+  width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  color:inherit;transition:color .2s ease,transform .2s ease;
+}
+.wangye_fp_bottom button:hover{color:#fff}
+.wangye_fp_bottom button:active{transform:scale(.9)}
+.wangye_fp_bottom svg{width:22px;height:22px}
+body.wangye_fp_open{overflow:hidden}
+
+/* 播放队列面板 */
+.wangye_fp_queue{
+  position:absolute;left:50%;bottom:0;z-index:2;transform:translate(-50%,100%);
+  width:100%;max-width:480px;max-height:70vh;display:flex;flex-direction:column;
+  background:#1a1a1e;border-radius:18px 18px 0 0;border-top:1px solid #2b2b30;
+  box-shadow:0 -12px 40px rgba(0,0,0,.5);transition:transform .3s ease;
+}
+.wangye_fp_queue.is_show{transform:translate(-50%,0)}
+.wangye_fp_queue_head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px 10px;font-size:15px;font-weight:600;color:#f5f5f7;
+}
+.wangye_fp_queue_head button{
+  width:30px;height:30px;display:flex;align-items:center;justify-content:center;
+  color:#9a9aa2;border-radius:50%;
+}
+.wangye_fp_queue_head button:hover{background:#2c2c31;color:#fff}
+.wangye_fp_queue_head svg{width:16px;height:16px}
+.wangye_fp_queue_list{overflow-y:auto;padding:0 10px 20px}
+.wangye_fp_qitem{display:flex;align-items:center;gap:12px;width:100%;padding:11px 10px;border-radius:10px;text-align:left;color:#f5f5f7}
+.wangye_fp_qitem:hover{background:#232327}
+.wangye_fp_qitem.is_on{color:var(--wangye_red)}
+.wangye_fp_qnum{
+  width:20px;flex:none;font-size:12px;color:#9a9aa2;
+  display:flex;align-items:center;justify-content:center;
+}
+.wangye_fp_qitem.is_on .wangye_fp_qnum{color:var(--wangye_red)}
+.wangye_fp_qnum svg{width:11px;height:11px}
+.wangye_fp_qbody{display:flex;flex-direction:column;min-width:0}
+.wangye_fp_qtitle{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wangye_fp_qsub{font-size:11.5px;color:#9a9aa2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 焦点与按压反馈 */
+:focus-visible{outline:2px solid var(--wangye_red);outline-offset:2px}
+.wangye_input:focus-visible,.wangye_searchbar input:focus-visible{outline:none}
+.wangye_chip:active,.wangye_history_item:active,.wangye_tag:active,.wangye_row:active{opacity:.7}
+.wangye_tab:active,.wangye_album:active{opacity:.7}
+
+/* 减少动态效果 */
+@media (prefers-reduced-motion:reduce){
+  .wangye_fadeup,.wangye_breath,.wangye_pulse,.wangye_skel{animation:none}
+  .wangye_carousel_track,.wangye_album,.wangye_btn,.wangye_player{transition:none}
+}
+
+@media (max-width:380px){
+  .wangye_main{padding-left:14px;padding-right:14px}
+  .wangye_header{padding:14px 14px 8px}
+  .wangye_header_title{font-size:27px}
+  .wangye_grid{gap:16px 10px}
+  .wangye_slide_art{height:280px}
+  .wangye_slide_big{font-size:27px}
+}
+
+/* 夜间模式：点击页头月亮按钮切换，localStorage 持久化 */
+html[data-wangye-theme="dark"]{
+  color-scheme:dark;
+  --wangye_bg:#000;
+  --wangye_panel:#1c1c1e;
+  --wangye_panel2:#2c2c2e;
+  --wangye_line:#2f2f33;
+  --wangye_text:#f5f5f7;
+  --wangye_muted:#98989d;
+}
+html[data-wangye-theme="dark"] body{background:#000;color:#f5f5f7}
+html[data-wangye-theme="dark"] .wangye_header{background:rgba(0,0,0,.9)}
+html[data-wangye-theme="dark"] .wangye_tabbar,
+html[data-wangye-theme="dark"] .wangye_search_fab,
+html[data-wangye-theme="dark"] .wangye_player,
+html[data-wangye-theme="dark"] .wangye_search_float,
+html[data-wangye-theme="dark"] .wangye_chat_input{background:rgba(28,28,30,.94)}
+html[data-wangye-theme="dark"] .wangye_chat_chip{background:rgba(28,28,30,.95);border-color:#2f2f33}
+html[data-wangye-theme="dark"] .wangye_icon_btn:hover{background:#2c2c2e}
+html[data-wangye-theme="dark"] .wangye_input:focus{background:#1c1c1e}
+html[data-wangye-theme="dark"] select.wangye_input{background:#1c1c1e}
+html[data-wangye-theme="dark"] .wangye_chip.is_on{background:#f5f5f7;color:#000;border-color:#f5f5f7}
+html[data-wangye-theme="dark"] .wangye_tag{color:#c7c7cc;background:#2c2c2e}
+html[data-wangye-theme="dark"] .wangye_para{color:#d1d1d6}
+html[data-wangye-theme="dark"] .wangye_modal_box{background:#1c1c1e;border-color:#2f2f33}
+html[data-wangye-theme="dark"] .wangye_dot{background:#3a3a3c}
+html[data-wangye-theme="dark"] .wangye_row_chevron{color:#48484a}
+html[data-wangye-theme="dark"] .wangye_skel{background:linear-gradient(90deg,#1c1c1e 25%,#2c2c2e 50%,#1c1c1e 75%)}
+html[data-wangye-theme="dark"] .wangye_searchbar{background:#1c1c1e}
+html[data-wangye-theme="dark"] .wangye_history_item{background:#1c1c1e;color:#d1d1d6}
+html[data-wangye-theme="dark"] .wangye_carousel{background:#1c1c1e}
+html[data-wangye-theme="dark"] .wangye_player_btn:hover{background:#2c2c2e}
+html[data-wangye-theme="dark"] .wangye_album_cover{box-shadow:0 5px 16px rgba(0,0,0,.5)}
+html[data-wangye-theme="dark"] .wangye_admin_page{background:#0e0e11}

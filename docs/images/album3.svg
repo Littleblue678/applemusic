@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f2027"/><stop offset=".5" stop-color="#203a43"/><stop offset="1" stop-color="#2c5364"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#sea)"/>
+  <g fill="none" stroke="#8be9fd" stroke-opacity=".5" stroke-width="3">
+    <path d="M-20 380 Q80 330 180 380 T380 380 T580 380 T780 380"/>
+    <path d="M-20 430 Q80 385 180 430 T380 430 T580 430 T780 430"/>
+    <path d="M-20 480 Q80 440 180 480 T380 480 T580 480 T780 480"/>
+  </g>
+  <circle cx="430" cy="200" r="70" fill="#7de2d1" fill-opacity=".28"/>
+</svg>

@@ -94,3 +94,16 @@ node server.js
 ## 九、开发与 AI 使用
 
 页面与接口初稿由 Trae 对话式 AI 生成，本人负责需求描述、结构规划、逐页验证与问题修正；提示词与修改过程见 `24001010613-王烨-prompt.md`。
+
+## 十、GitHub Pages 静态演示
+
+在线预览：<https://littleblue678.github.io/applemusic/>
+
+GitHub Pages 只能托管静态文件，不能运行 Node + SQLite 后端，因此仓库中的 `docs/` 是前端静态演示版：
+
+- `docs/` 由 `frontend/` 复制而来，并额外加载 `docs/js/mock.js`。
+- 接口数据来自 `docs/data/db.json` 快照，由 `backend/applemusic.db` 导出。
+- 浏览、搜索、详情、歌词、夜间模式均可正常使用；登录、收藏、评论、后台 CRUD 的数据保存在浏览器 `localStorage` 中，仅用于演示。
+- 完整的前后端功能仍以本地 `backend/server.js` 为准。
+
+更新线上演示时，把 `frontend/` 的改动同步到 `docs/`，并保留 `docs/js/mock.js` 与 HTML 中的 mock 脚本引用即可。

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>登录 · Apple Music</title>
+<!-- 作者：王烨　学号：24001010613　班级：计算机24006　时间：2026-12-07　页面：登录页 -->
+<link rel="stylesheet" href="css/wangye.css">
+</head>
+<body>
+<div class="wangye_shell wangye_shell--plain">
+  <header class="wangye_header">
+    <button class="wangye_icon_btn" data-wangye-back aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5 8 12l7 7"/></svg>
+    </button>
+    <div class="wangye_header_title" style="font-size:17px;text-align:center">登录</div>
+    <span style="width:36px"></span>
+  </header>
+
+  <main class="wangye_main">
+    <div style="padding:18px 0 10px">
+      <h1 style="font-size:26px;font-weight:700;letter-spacing:.5px">欢迎回来</h1>
+      <p style="font-size:13px;color:#9a9aa2;margin-top:6px">登录后可收藏专辑、发表评论，并同步“我的音乐库”。</p>
+    </div>
+
+    <form class="wangye_form" id="wangye_login_form" novalidate>
+      <div class="wangye_field">
+        <label for="wangye_username">用户名</label>
+        <input class="wangye_input" id="wangye_username" name="username" type="text" placeholder="3-16 位字母、数字或下划线" autocomplete="username">
+      </div>
+      <div class="wangye_field">
+        <label for="wangye_password">密码</label>
+        <input class="wangye_input" id="wangye_password" name="password" type="password" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <p class="wangye_err" id="wangye_login_err"></p>
+      <button class="wangye_btn" type="submit" id="wangye_login_submit">登录</button>
+      <p class="wangye_form_tip">还没有账号？<a href="register.html">立即注册</a></p>
+      <p class="wangye_form_tip" style="color:#8e8e93">演示账号：wangye / 123456（管理员：admin / admin123）</p>
+    </form>
+
+    <p class="wangye_footer_note">登录状态使用 token + localStorage 保持<br>王烨 · 24001010613 · 计算机24006</p>
+  </main>
+</div>
+<script src="js/mock.js"></script>
+<script src="js/common.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

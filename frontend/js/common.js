@@ -49,25 +49,36 @@
     var wangye_headers = { 'Content-Type': 'application/json' };
     var wangye_token = wangye_getToken();
     if (wangye_token) wangye_headers.Authorization = 'Bearer ' + wangye_token;
-    return fetch(WANGYE_API + path, {
-      method: options.method || 'GET',
-      headers: wangye_headers,
-      body: options.body ? JSON.stringify(options.body) : undefined
-    }).then(function (res) {
-      return res.json().catch(function () {
-        return { code: res.status, message: '响应解析失败', data: null };
-      }).then(function (json) {
-        if (json.code === 401) {
-          wangye_clearAuth();
-          if (options.redirect !== false) {
-            var wangye_back = encodeURIComponent(location.pathname + location.search);
-            location.href = 'login.html?back=' + wangye_back;
-          }
-        }
-        return json;
+    var wangye_task;
+    if (typeof window.wangyeMockRequest === 'function') {
+      // GitHub Pages 静态演示版：交给浏览器内的模拟接口
+      wangye_task = window.wangyeMockRequest(path, options);
+    } else {
+      wangye_task = fetch(WANGYE_API + path, {
+        method: options.method || 'GET',
+        headers: wangye_headers,
+        body: options.body ? JSON.stringify(options.body) : undefined
+      }).then(function (res) {
+        return res.json().catch(function () {
+          return { code: res.status, message: '响应解析失败', data: null };
+        });
       });
+    }
+    return wangye_task.then(function (json) {
+      if (json.code === 401) {
+        wangye_clearAuth();
+        if (options.redirect !== false) {
+          var wangye_back = encodeURIComponent(location.pathname + location.search);
+          location.href = 'login.html?back=' + wangye_back;
+        }
+      }
+      return json;
     }).catch(function () {
-      return { code: -1, message: '网络异常，请确认后端已启动', data: null };
+      return {
+        code: -1,
+        message: typeof window.wangyeMockRequest === 'function' ? '静态数据加载失败，请刷新重试' : '网络异常，请确认后端已启动',
+        data: null
+      };
     });
   }
 

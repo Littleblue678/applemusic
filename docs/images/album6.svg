@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="galaxy" cx="0.35" cy="0.35" r="0.85">
+      <stop offset="0" stop-color="#4b6cb7"/><stop offset=".5" stop-color="#182848"/><stop offset="1" stop-color="#05070f"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#galaxy)"/>
+  <g fill="#ffffff">
+    <circle cx="120" cy="130" r="2.5" opacity=".9"/><circle cx="210" cy="80" r="1.8" opacity=".7"/>
+    <circle cx="330" cy="150" r="2.2" opacity=".8"/><circle cx="470" cy="110" r="1.6" opacity=".6"/>
+    <circle cx="520" cy="260" r="2.4" opacity=".85"/><circle cx="90" cy="300" r="1.7" opacity=".6"/>
+    <circle cx="260" cy="420" r="2.1" opacity=".75"/><circle cx="430" cy="470" r="1.9" opacity=".7"/>
+    <circle cx="180" cy="520" r="1.5" opacity=".6"/><circle cx="380" cy="330" r="2.6" opacity=".9"/>
+  </g>
+  <ellipse cx="300" cy="330" rx="190" ry="46" fill="none" stroke="#9fb8ff" stroke-opacity=".45" stroke-width="2" transform="rotate(-18 300 330)"/>
+  <circle cx="300" cy="320" r="58" fill="#7f9cf5" fill-opacity=".55"/>
+</svg>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>主页 · Apple Music</title>
+<!-- 作者：王烨　学号：24001010613　班级：计算机24006　时间：2026-12-10　页面：主页 -->
+<link rel="stylesheet" href="css/wangye.css">
+</head>
+<body>
+<div class="wangye_shell">
+  <header class="wangye_header">
+    <div class="wangye_header_title">主页</div>
+    <div class="wangye_header_actions">
+      <a class="wangye_avatar_btn" href="profile.html" aria-label="我的">王</a>
+    </div>
+  </header>
+
+  <main class="wangye_main">
+    <!-- 专属精选推荐 -->
+    <section class="wangye_section" style="margin-top:6px">
+      <div class="wangye_section_head">
+        <h2 class="wangye_section_title">专属精选推荐</h2>
+      </div>
+      <div class="wangye_carousel_labels"><span>专属推荐</span><span>最新发行</span></div>
+      <section class="wangye_carousel wangye_carousel--peek wangye_fadeup" aria-label="精选推荐">
+        <div class="wangye_carousel_track" id="wangye_carousel_track"></div>
+      </section>
+      <div class="wangye_dots" id="wangye_carousel_dots"></div>
+    </section>
+
+    <!-- 最近播放 -->
+    <section class="wangye_section">
+      <div class="wangye_section_head">
+        <h2 class="wangye_section_title">最近播放</h2>
+        <span class="wangye_section_more" style="color:#8e8e93" id="wangye_recent_tip">本机记录</span>
+      </div>
+      <div class="wangye_scroller wangye_scroller--large" id="wangye_recent"></div>
+    </section>
+
+    <!-- 分类栏目（接口数据动态渲染） -->
+    <div id="wangye_feed"></div>
+
+    <!-- 音乐回忆 -->
+    <section class="wangye_section">
+      <div class="wangye_section_head">
+        <h2 class="wangye_section_title">音乐回忆：你的热门音乐</h2>
+        <span class="wangye_section_more" style="color:#8e8e93">再次聆听</span>
+      </div>
+      <a class="wangye_memory_card" href="list.html">
+        <span class="wangye_memory_kicker">2026 音乐回忆</span>
+        <span class="wangye_memory_title">重温你的年度专辑</span>
+        <span class="wangye_memory_sub">回到这一年最常播放的旋律</span>
+      </a>
+    </section>
+
+    <!-- AI 助手入口 -->
+    <section class="wangye_section">
+      <a class="wangye_ai_banner" href="assistant.html">
+        <div>
+          <div class="wangye_ai_banner_title">AI 音乐助手</div>
+          <div class="wangye_ai_banner_sub">说说心情，让它从曲库里帮你挑歌</div>
+        </div>
+        <span>去聊聊 ›</span>
+      </a>
+    </section>
+
+    <p class="wangye_footer_note">音乐数据来自本地 Node + SQLite 接口<br>王烨 · 24001010613 · 计算机24006</p>
+  </main>
+</div>
+
+<script src="js/mock.js"></script>
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

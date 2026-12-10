@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>新发现 · Apple Music</title>
+<!-- 作者：王烨　学号：24001010613　班级：计算机24006　时间：2026-12-10　页面：新发现 -->
+<link rel="stylesheet" href="css/wangye.css">
+</head>
+<body>
+<div class="wangye_shell">
+  <header class="wangye_header">
+    <div class="wangye_header_title">新发现</div>
+    <div class="wangye_header_actions">
+      <a class="wangye_avatar_btn" href="profile.html" aria-label="我的">王</a>
+    </div>
+  </header>
+
+  <main class="wangye_main">
+    <section class="wangye_section" style="margin-top:6px" id="wangye_discover_feature"></section>
+
+    <section class="wangye_section">
+      <div class="wangye_section_head">
+        <h2 class="wangye_section_title">2026 热门歌曲</h2>
+        <a class="wangye_section_more" href="list.html">查看全部 ›</a>
+      </div>
+      <div class="wangye_grid" id="wangye_discover_hot"></div>
+    </section>
+
+    <p class="wangye_footer_note">数据来自 /api/albums/list?sort=new<br>王烨 · 24001010613 · 计算机24006</p>
+  </main>
+</div>
+<script src="js/mock.js"></script>
+<script src="js/common.js"></script>
+<script src="js/discover.js"></script>
+</body>
+</html>
