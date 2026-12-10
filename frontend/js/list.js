@@ -7,6 +7,8 @@
   var wangye_size = 4;
   var wangye_category = '全部';
   var wangye_sort = 'hot';
+  // 支持从新发现的流派卡片直接带分类进入
+  if (wangye.param('category')) wangye_category = wangye.param('category');
 
   function wangye_row(a) {
     return '<a class="wangye_album" href="detail.html?id=' + a.id + '">' +

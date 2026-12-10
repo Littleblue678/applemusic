@@ -89,5 +89,11 @@
         wangye_send(chip.textContent.trim());
       });
     });
+    // 从广播页“按心情收听”带入心情
+    var wangye_mood = wangye.param('mood');
+    if (wangye_mood) {
+      document.getElementById('wangye_chat_input').value = wangye_mood;
+      wangye_send(wangye_mood);
+    }
   });
 })();

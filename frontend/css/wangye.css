@@ -538,6 +538,42 @@ body.wangye_has_player .wangye_toast{bottom:180px}
 .wangye_ai_banner_sub{font-size:12px;color:var(--wangye_muted);margin-top:2px}
 .wangye_ai_banner > span{font-size:13px;color:var(--wangye_red);flex:none}
 
+/* 新发现与广播扩展 */
+.wangye_rows{display:flex;flex-direction:column;gap:2px}
+.wangye_genre_grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wangye_genre_tile{
+  position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+  height:86px;border-radius:12px;padding:12px;color:#fff;font-size:15px;font-weight:700;
+  overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.12);
+}
+.wangye_genre_tile::after{
+  content:"";position:absolute;right:-24px;top:-24px;width:90px;height:90px;
+  border-radius:50%;background:rgba(255,255,255,.16);
+}
+.wangye_genre_tile small{font-size:11px;font-weight:400;opacity:.85;margin-top:2px}
+.wangye_live_grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wangye_live_card{
+  position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+  height:172px;border-radius:14px;padding:14px;color:#fff;overflow:hidden;
+  box-shadow:0 10px 24px rgba(0,0,0,.16);
+}
+.wangye_live_card::after{
+  content:"";position:absolute;right:-35px;top:-35px;width:130px;height:130px;
+  border-radius:50%;background:rgba(255,255,255,.16);
+}
+.wangye_live_badge{
+  position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:4px;
+  font-size:10px;letter-spacing:.5px;background:rgba(0,0,0,.22);padding:3px 8px;border-radius:10px;
+}
+.wangye_live_badge svg{width:11px;height:11px}
+.wangye_live_title{font-size:16px;font-weight:700;position:relative;z-index:1}
+.wangye_live_sub{font-size:11px;opacity:.85;margin-top:2px;position:relative;z-index:1}
+.wangye_album_cover{position:relative}
+.wangye_show_badge{
+  position:absolute;left:8px;bottom:8px;font-size:10px;color:#fff;
+  background:rgba(0,0,0,.5);padding:2px 7px;border-radius:9px;
+}
+
 /* 全屏播放器（点击迷你播放条展开） */
 .wangye_fp{
   position:fixed;inset:0;z-index:120;display:flex;justify-content:center;
@@ -616,6 +652,10 @@ body.wangye_has_player .wangye_toast{bottom:180px}
   font-size:16px;color:rgba(255,255,255,.82);text-align:center;
 }
 .wangye_fp_lyricempty span{font-size:12.5px;color:rgba(255,255,255,.5)}
+.wangye_fp_lyric_tag{
+  display:none;position:absolute;top:2px;right:2px;z-index:2;font-size:10px;
+  color:rgba(255,255,255,.68);background:rgba(255,255,255,.14);padding:2px 7px;border-radius:9px;
+}
 .wangye_fp_bottom button.is_on{background:rgba(255,255,255,.22);border-radius:50%;color:#fff}
 .wangye_fp_progress{margin-top:22px}
 .wangye_fp_range{

@@ -285,6 +285,27 @@
   var wangye_lyricsFollow = true;
   var wangye_lyricsResumeTimer = null;
 
+  // 其余曲目使用原创歌词示意，保证每首歌都有可滚动的歌词
+  var wangye_lyricPool = [
+    '前奏在夜色里慢慢铺开', '把没说完的话写进旋律', '街灯一盏一盏亮起来', '风把回忆吹回耳边',
+    '心跳跟着鼓点向前', '在副歌里找回勇气', '城市安静得只剩呼吸', '让这一刻停在歌里',
+    '我们都在寻找答案', '把遗憾唱成温柔', '总有一天会再相见', '旋律落下又轻轻升起',
+    '穿过人海听见你的声音', '把故事留给下一段和弦', '时间在音符之间慢下来', '愿这首歌陪你到天亮',
+    '所有情绪都有出口', '再远的路也有回声'
+  ];
+
+  function wangye_makeLyrics(track) {
+    var wangye_title = track.title || '未命名';
+    var wangye_text = wangye_title + (track.artist || '');
+    var wangye_seed = 0;
+    for (var i = 0; i < wangye_text.length; i++) wangye_seed += wangye_text.charCodeAt(i);
+    var wangye_lines = ['《' + wangye_title + '》', (track.artist || '') + ' · 歌词示意'];
+    for (var k = 0; k < 10; k++) {
+      wangye_lines.push(wangye_lyricPool[(wangye_seed + k * 5) % wangye_lyricPool.length]);
+    }
+    return wangye_lines;
+  }
+
   function wangye_getNow() {
     try {
       return JSON.parse(localStorage.getItem('wangye_now') || 'null');
@@ -419,7 +440,7 @@
               '<button type="button" data-wangye-fp-more aria-label="更多">' + wangye_icons.more + '</button>' +
             '</div></div>' +
           '<div class="wangye_fp_artist" data-wangye-fp-artist></div></div>' +
-        '<div class="wangye_fp_lyrics" data-wangye-fp-lyricspanel><div class="wangye_fp_lyrics_list" data-wangye-fp-lyricslist></div></div>' +
+        '<div class="wangye_fp_lyrics" data-wangye-fp-lyricspanel><span class="wangye_fp_lyric_tag" data-wangye-fp-lyrictag>歌词示意</span><div class="wangye_fp_lyrics_list" data-wangye-fp-lyricslist></div></div>' +
         '<div class="wangye_fp_progress">' +
           '<input class="wangye_fp_range" type="range" min="0" max="100" value="0" data-wangye-fp-progress aria-label="播放进度">' +
           '<div class="wangye_fp_times"><span data-wangye-fp-cur>0:00</span><span data-wangye-fp-dur>-0:00</span></div></div>' +
@@ -553,12 +574,10 @@
     if (wangye_key === wangye_lyricsKey) return;
     wangye_lyricsKey = wangye_key;
     wangye_lyricsActive = -1;
-    var wangye_lines = wangye_lyricsMap[track.title] || null;
-    if (!wangye_lines) {
-      wangye_list.innerHTML = '<p class="wangye_fp_lyricempty">这首歌暂无歌词<span>先听听旋律吧</span></p>';
-      wangye_lyricsTimes = [];
-      return;
-    }
+    var wangye_curated = wangye_lyricsMap[track.title] || null;
+    var wangye_lines = wangye_curated || wangye_makeLyrics(track);
+    var wangye_tag = wangye_fpEl.querySelector('[data-wangye-fp-lyrictag]');
+    if (wangye_tag) wangye_tag.style.display = wangye_curated ? 'none' : 'inline-block';
     var wangye_dur = wangye_trackDuration(track);
     wangye_lyricsTimes = wangye_lines.map(function (line, i) {
       return Math.round(wangye_dur * (i + 1) / (wangye_lines.length + 1));
