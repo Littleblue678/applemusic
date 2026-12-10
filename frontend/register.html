@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>注册 · Apple Music</title>
+<!-- 作者：王烨　学号：24001010613　班级：计算机24006　时间：2026-12-07　页面：注册页 -->
+<link rel="stylesheet" href="css/wangye.css">
+</head>
+<body>
+<div class="wangye_shell wangye_shell--plain">
+  <header class="wangye_header">
+    <button class="wangye_icon_btn" data-wangye-back aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5 8 12l7 7"/></svg>
+    </button>
+    <div class="wangye_header_title" style="font-size:17px;text-align:center">注册</div>
+    <span style="width:36px"></span>
+  </header>
+
+  <main class="wangye_main">
+    <div style="padding:18px 0 10px">
+      <h1 style="font-size:26px;font-weight:700;letter-spacing:.5px">创建账号</h1>
+      <p style="font-size:13px;color:#9a9aa2;margin-top:6px">密码使用 scrypt 加盐哈希后存入数据库，不保存明文。</p>
+    </div>
+
+    <form class="wangye_form" id="wangye_register_form" novalidate>
+      <div class="wangye_field">
+        <label for="wangye_reg_username">用户名</label>
+        <input class="wangye_input" id="wangye_reg_username" type="text" placeholder="3-16 位字母、数字或下划线" autocomplete="username">
+      </div>
+      <div class="wangye_field">
+        <label for="wangye_reg_nickname">昵称</label>
+        <input class="wangye_input" id="wangye_reg_nickname" type="text" placeholder="显示在评论中的名字">
+      </div>
+      <div class="wangye_field">
+        <label for="wangye_reg_password">密码</label>
+        <input class="wangye_input" id="wangye_reg_password" type="password" placeholder="至少 6 位" autocomplete="new-password">
+      </div>
+      <div class="wangye_field">
+        <label for="wangye_reg_confirm">确认密码</label>
+        <input class="wangye_input" id="wangye_reg_confirm" type="password" placeholder="再输入一次密码" autocomplete="new-password">
+      </div>
+      <p class="wangye_err" id="wangye_reg_err"></p>
+      <button class="wangye_btn" type="submit" id="wangye_reg_submit">注册并登录</button>
+      <p class="wangye_form_tip">已有账号？<a href="login.html">去登录</a></p>
+    </form>
+
+    <p class="wangye_footer_note">注册接口：POST /api/user/register<br>王烨 · 24001010613 · 计算机24006</p>
+  </main>
+</div>
+<script src="js/common.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

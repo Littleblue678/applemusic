@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>后台登录 · Apple Music</title>
+<!-- 作者：王烨　学号：24001010613　班级：计算机24006　时间：2026-12-07　页面：后台登录 -->
+<link rel="stylesheet" href="../css/wangye.css">
+<style>
+  .wangye_admin_login{max-width:400px;margin:12vh auto;padding:0 20px}
+</style>
+</head>
+<body class="wangye_admin_page">
+<div class="wangye_admin_login">
+  <h1 style="font-size:24px;font-weight:700">后台管理登录</h1>
+  <p style="font-size:13px;color:#9a9aa2;margin:8px 0 22px">仅管理员可进入，接口返回 401 会被拦截。</p>
+  <form class="wangye_form" id="wangye_admin_login_form">
+    <div class="wangye_field">
+      <label for="wangye_admin_user">管理员账号</label>
+      <input class="wangye_input" id="wangye_admin_user" type="text" value="admin" autocomplete="username">
+    </div>
+    <div class="wangye_field">
+      <label for="wangye_admin_pwd">密码</label>
+      <input class="wangye_input" id="wangye_admin_pwd" type="password" placeholder="admin123" autocomplete="current-password">
+    </div>
+    <p class="wangye_err" id="wangye_admin_err"></p>
+    <button class="wangye_btn" type="submit" id="wangye_admin_submit">登录后台</button>
+  </form>
+  <button class="wangye_btn wangye_btn--ghost" id="wangye_admin_logout_here" type="button" style="display:none;margin-top:10px">退出当前普通账号</button>
+  <p class="wangye_form_tip" style="margin-top:12px"><a href="../index.html">返回前台</a></p>
+  <p class="wangye_footer_note">王烨 · 24001010613 · 计算机24006</p>
+</div>
+<script src="../js/common.js"></script>
+<script>
+/* 作者：王烨　学号：24001010613　班级：计算机24006　时间：2026-12-07
+   功能：后台登录脚本 */
+(function () {
+  'use strict';
+  var err = document.getElementById('wangye_admin_err');
+  var logout = document.getElementById('wangye_admin_logout_here');
+  if (location.search.indexOf('denied=1') >= 0) {
+    err.textContent = '该页面仅管理员可访问，请使用管理员账号登录';
+  }
+  // 已登录时区分管理员与普通账号
+  wangye.request('/user/profile', { redirect: false }).then(function (res) {
+    if (res.code !== 0) return;
+    if (res.data.role === 'admin') {
+      location.href = 'index.html';
+      return;
+    }
+    err.textContent = '当前登录的是普通账号「' + res.data.username + '」，仅管理员可访问后台';
+    if (logout) logout.style.display = 'inline-flex';
+  });
+  if (logout) {
+    logout.addEventListener('click', function () {
+      wangye.clearAuth();
+      location.reload();
+    });
+  }
+  document.getElementById('wangye_admin_login_form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var username = document.getElementById('wangye_admin_user').value.trim();
+    var password = document.getElementById('wangye_admin_pwd').value;
+    var btn = document.getElementById('wangye_admin_submit');
+    btn.disabled = true; btn.textContent = '登录中…';
+    wangye.request('/user/login', { method: 'POST', body: { username: username, password: password }, redirect: false }).then(function (res) {
+      btn.disabled = false; btn.textContent = '登录后台';
+      if (res.code !== 0) { err.textContent = res.message; return; }
+      if (res.data.user.role !== 'admin') { err.textContent = '该账号不是管理员，无法进入后台'; return; }
+      wangye.setAuth(res.data.token, res.data.user);
+      location.href = 'index.html';
+    });
+  });
+})();
+</script>
+</body>
+</html>

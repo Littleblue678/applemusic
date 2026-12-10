@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>搜索 · Apple Music</title>
+<!-- 作者：王烨　学号：24001010613　班级：计算机24006　时间：2026-12-10　页面：搜索页 -->
+<link rel="stylesheet" href="css/wangye.css">
+</head>
+<body class="wangye_search_page">
+<div class="wangye_shell">
+  <header class="wangye_header">
+    <div class="wangye_header_title">搜索</div>
+    <div class="wangye_header_actions">
+      <a class="wangye_avatar_btn" href="profile.html" aria-label="我的">王</a>
+    </div>
+  </header>
+
+  <main class="wangye_main">
+    <section class="wangye_section" id="wangye_history_section" style="margin-top:4px">
+      <div class="wangye_section_head">
+        <h2 class="wangye_section_title">最近搜索</h2>
+        <button class="wangye_section_more" id="wangye_clear_history" style="background:none">清除</button>
+      </div>
+      <div class="wangye_history" id="wangye_history"></div>
+    </section>
+
+    <section class="wangye_section" id="wangye_search_categories" style="margin-top:8px">
+      <div class="wangye_section_head">
+        <h2 class="wangye_section_title">浏览分类</h2>
+      </div>
+      <div class="wangye_cat_grid">
+        <button class="wangye_cat_card wangye_cat_card--pink" type="button" data-wangye-cat="华语流行" data-wangye-label="C-Pop"><span>C-Pop</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 17.5V7l9-2v10.5"/><circle cx="6.6" cy="17.7" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></button>
+        <button class="wangye_cat_card wangye_cat_card--pink" type="button" data-wangye-cat="华语流行" data-wangye-label="国语流行"><span>国语流行</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 17.5V7l9-2v10.5"/><circle cx="6.6" cy="17.7" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></button>
+        <button class="wangye_cat_card wangye_cat_card--pink" type="button" data-wangye-cat="国际流行" data-wangye-label="K-Pop"><span>K-Pop</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 17.5V7l9-2v10.5"/><circle cx="6.6" cy="17.7" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></button>
+        <button class="wangye_cat_card wangye_cat_card--pink" type="button" data-wangye-cat="国际流行" data-wangye-label="国际流行"><span>国际流行</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 17.5V7l9-2v10.5"/><circle cx="6.6" cy="17.7" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></button>
+        <button class="wangye_cat_card wangye_cat_card--pink" type="button" data-wangye-cat="粤语流行" data-wangye-label="粤语流行"><span>粤语流行</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 17.5V7l9-2v10.5"/><circle cx="6.6" cy="17.7" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></button>
+        <button class="wangye_cat_card wangye_cat_card--blue" type="button" data-wangye-cat="R&B" data-wangye-label="嘻哈 / 说唱"><span>嘻哈 / 说唱</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 17.5V7l9-2v10.5"/><circle cx="6.6" cy="17.7" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></button>
+        <button class="wangye_cat_card wangye_cat_card--dark" type="button" data-wangye-cat="华语流行" data-wangye-label="Apple Music 独家"><span>Apple Music 独家</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 17.5V7l9-2v10.5"/><circle cx="6.6" cy="17.7" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></button>
+        <button class="wangye_cat_card wangye_cat_card--purple" type="button" data-wangye-cat="R&B" data-wangye-label="R&B"><span>R&amp;B</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 17.5V7l9-2v10.5"/><circle cx="6.6" cy="17.7" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></button>
+        <button class="wangye_cat_card wangye_cat_card--purple" type="button" data-wangye-cat="R&B" data-wangye-label="睡觉"><span>睡觉</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 17.5V7l9-2v10.5"/><circle cx="6.6" cy="17.7" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></button>
+        <button class="wangye_cat_card wangye_cat_card--red" type="button" data-wangye-cat="国际流行" data-wangye-label="瞩目之星"><span>瞩目之星</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 17.5V7l9-2v10.5"/><circle cx="6.6" cy="17.7" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></button>
+        <button class="wangye_cat_card wangye_cat_card--green" type="button" data-wangye-cat="摇滚" data-wangye-label="工作时间"><span>工作时间</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 17.5V7l9-2v10.5"/><circle cx="6.6" cy="17.7" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></button>
+        <button class="wangye_cat_card wangye_cat_card--purple" type="button" data-wangye-cat="摇滚" data-wangye-label="古典音乐"><span>古典音乐</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 17.5V7l9-2v10.5"/><circle cx="6.6" cy="17.7" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></button>
+        <button class="wangye_cat_card wangye_cat_card--dark" type="button" data-wangye-cat="摇滚" data-wangye-label="减压"><span>减压</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 17.5V7l9-2v10.5"/><circle cx="6.6" cy="17.7" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></button>
+        <button class="wangye_cat_card wangye_cat_card--green" type="button" data-wangye-cat="摇滚" data-wangye-label="空间音频"><span>空间音频</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 17.5V7l9-2v10.5"/><circle cx="6.6" cy="17.7" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></button>
+      </div>
+    </section>
+
+    <section class="wangye_section" id="wangye_search_results" style="display:none">
+      <div class="wangye_section_head">
+        <h2 class="wangye_section_title" id="wangye_result_title">搜索结果</h2>
+        <span class="wangye_section_more" style="color:#8e8e93" id="wangye_result_count"></span>
+      </div>
+      <div id="wangye_song_results"></div>
+      <div class="wangye_grid" id="wangye_result"></div>
+    </section>
+
+    <p class="wangye_footer_note">搜索接口：/api/search?kw=关键词<br>王烨 · 24001010613 · 计算机24006</p>
+  </main>
+</div>
+
+<div class="wangye_search_float">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+  <input id="wangye_search_input" type="search" placeholder="Apple Music" autocomplete="off">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V20"/></svg>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/search.js"></script>
+</body>
+</html>

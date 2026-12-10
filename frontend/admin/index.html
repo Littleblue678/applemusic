@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>后台管理 · Apple Music</title>
+<!-- 作者：王烨　学号：24001010613　班级：计算机24006　时间：2026-12-07　页面：后台仪表盘 -->
+<link rel="stylesheet" href="../css/wangye.css">
+</head>
+<body class="wangye_admin_page wangye_admin_dashboard">
+<div class="wangye_admin_loading" id="wangye_admin_loading">
+  <div class="wangye_loading"></div>
+  <p>正在验证管理员身份…</p>
+</div>
+<div class="wangye_admin">
+  <header class="wangye_admin_top">
+    <div>
+      <h1 class="wangye_admin_title">音乐站后台</h1>
+      <p class="wangye_admin_sub">王烨 · 24001010613 · 计算机24006 · 数据来源 SQLite · <span id="wangye_admin_who"></span></p>
+    </div>
+    <div class="wangye_toolbar">
+      <a class="wangye_btn wangye_btn--sm wangye_btn--ghost" href="../index.html" target="_blank">查看前台</a>
+      <button class="wangye_btn wangye_btn--sm" id="wangye_admin_logout">退出登录</button>
+    </div>
+  </header>
+
+  <section class="wangye_admin_grid" id="wangye_admin_stats"></section>
+
+  <section class="wangye_admin_panel">
+    <div class="wangye_admin_panel_head">
+      <div>
+        <h2 class="wangye_section_title">分类专辑数量</h2>
+        <p class="wangye_admin_sub">图表数据来自 /api/admin/overview，非写死</p>
+      </div>
+      <span class="wangye_admin_sub" id="wangye_chart_tip"></span>
+    </div>
+    <canvas class="wangye_chart" id="wangye_chart" width="1000" height="320"></canvas>
+  </section>
+
+  <section class="wangye_admin_panel">
+    <div class="wangye_admin_panel_head">
+      <div class="wangye_toolbar">
+        <button class="wangye_chip is_on" data-wangye-tab="albums">专辑管理</button>
+        <button class="wangye_chip" data-wangye-tab="artists">歌手管理</button>
+        <button class="wangye_chip" data-wangye-tab="users">用户管理</button>
+      </div>
+      <div class="wangye_toolbar">
+        <input class="wangye_input" id="wangye_admin_kw" placeholder="输入关键词搜索">
+        <button class="wangye_btn wangye_btn--sm" id="wangye_admin_search">搜索</button>
+        <button class="wangye_btn wangye_btn--sm wangye_btn--ghost" id="wangye_admin_add">＋ 新增</button>
+      </div>
+    </div>
+    <div class="wangye_table_wrap">
+      <table class="wangye_table" id="wangye_admin_table"></table>
+    </div>
+    <div class="wangye_pager" id="wangye_admin_pager"></div>
+  </section>
+
+  <p class="wangye_footer_note">仅管理员账号可访问；普通账号会被拒绝并跳回登录页；接口无 token 或非管理员均返回 401</p>
+</div>
+
+<div class="wangye_modal" id="wangye_modal">
+  <div class="wangye_modal_box">
+    <h3 class="wangye_modal_title" id="wangye_modal_title">编辑</h3>
+    <form class="wangye_form" id="wangye_modal_form"></form>
+    <div class="wangye_modal_actions">
+      <button class="wangye_btn wangye_btn--ghost" id="wangye_modal_cancel" type="button">取消</button>
+      <button class="wangye_btn" id="wangye_modal_save" type="button">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

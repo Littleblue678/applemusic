@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 音乐助手 · Apple Music</title>
+<!-- 作者：王烨　学号：24001010613　班级：计算机24006　时间：2026-12-10　页面：AI 助手 -->
+<link rel="stylesheet" href="css/wangye.css">
+</head>
+<body class="wangye_chat_page">
+<div class="wangye_shell wangye_chat_shell">
+  <header class="wangye_header">
+    <button class="wangye_icon_btn" data-wangye-back aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5 8 12l7 7"/></svg>
+    </button>
+    <div class="wangye_header_title" style="font-size:19px;text-align:center">AI 音乐助手</div>
+    <span style="width:36px"></span>
+  </header>
+
+  <main class="wangye_main">
+    <div class="wangye_chat" id="wangye_chat"></div>
+  </main>
+</div>
+
+<div class="wangye_chat_bar">
+  <div class="wangye_chat_chips" id="wangye_chat_chips">
+    <button class="wangye_chat_chip" type="button">深夜写代码</button>
+    <button class="wangye_chat_chip" type="button">通勤路上</button>
+    <button class="wangye_chat_chip" type="button">周末清晨</button>
+    <button class="wangye_chat_chip" type="button">专注学习</button>
+    <button class="wangye_chat_chip" type="button">山野旅行</button>
+  </div>
+  <div class="wangye_chat_input">
+    <input id="wangye_chat_input" type="text" placeholder="说说你的心情或场景…" autocomplete="off">
+    <button class="wangye_chat_send" id="wangye_chat_send" type="button" aria-label="发送">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    </button>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/assistant.js"></script>
+</body>
+</html>

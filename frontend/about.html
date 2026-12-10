@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>关于 · Apple Music</title>
+<!-- 作者：王烨　学号：24001010613　班级：计算机24006　时间：2026-12-07　页面：关于/帮助 -->
+<link rel="stylesheet" href="css/wangye.css">
+</head>
+<body>
+<div class="wangye_shell wangye_shell--plain">
+  <header class="wangye_header">
+    <button class="wangye_icon_btn" data-wangye-back aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5 8 12l7 7"/></svg>
+    </button>
+    <div class="wangye_header_title" style="font-size:17px;text-align:center">关于</div>
+    <span style="width:36px"></span>
+  </header>
+
+  <main class="wangye_main">
+    <section class="wangye_section">
+      <div class="wangye_hero" style="margin-top:0">
+        <img src="images/banner.svg" alt="Apple Music 风格首页横幅">
+        <div class="wangye_hero_mask">
+          <span class="wangye_hero_kicker">APPLE MUSIC STYLE</span>
+          <div class="wangye_hero_title">音乐资料库</div>
+          <div class="wangye_hero_desc">移动端 · Node + SQLite · 原生 JavaScript</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wangye_section">
+      <div class="wangye_section_head"><h2 class="wangye_section_title">项目说明</h2></div>
+      <p class="wangye_para">本项目是一个 Apple Music 风格的移动端音乐网站，选题来自课程三级项目。前台包含主页、新发现、广播、资料库列表、专辑详情、搜索、登录、注册、个人中心、AI 音乐助手、关于共 11 个页面；后台包含仪表盘与专辑、歌手、用户三个实体的增删改查。界面按 Apple Music 原版浅色风格还原，底部为「首页 / 新发现 / 广播 / 资料库 + 搜索」悬浮底栏。所有数据通过自建 Node.js 接口读取 SQLite 数据库，前端使用 fetch 异步渲染。</p>
+    </section>
+
+    <section class="wangye_section">
+      <div class="wangye_section_head"><h2 class="wangye_section_title">技术要点</h2></div>
+      <div class="wangye_row"><div class="wangye_row_body"><div class="wangye_row_title">后端</div><div class="wangye_row_sub">Node.js 原生 http + node:sqlite，零第三方依赖</div></div></div>
+      <div class="wangye_row"><div class="wangye_row_body"><div class="wangye_row_title">接口</div><div class="wangye_row_sub">列表 / 详情 / 搜索 / 登录 / 注册 / 收藏 / 评论 / 后台 CRUD / 统计 / LLM 推荐</div></div></div>
+      <div class="wangye_row"><div class="wangye_row_body"><div class="wangye_row_title">登录态</div><div class="wangye_row_sub">token（HMAC 签名）+ localStorage，401 自动跳登录</div></div></div>
+      <div class="wangye_row"><div class="wangye_row_body"><div class="wangye_row_title">资源</div><div class="wangye_row_sub">图片为本地 SVG，图标为内联 SVG，无任何 CDN</div></div></div>
+    </section>
+
+    <section class="wangye_section">
+      <div class="wangye_section_head"><h2 class="wangye_section_title">交互与动画</h2></div>
+      <p class="wangye_para" style="font-size:13px">JS 效果：轮播图、分类选项卡、搜索过滤、滚动吸附、本地存储（搜索历史 / 播放记录 / token）、表单校验、收藏、评论、后台分页与弹窗，共 9 项以上。<br>动画：卡片悬停位移（transition）、指示点呼吸（animation）、后台图表逐条生长（canvas + requestAnimationFrame），共 3 类。</p>
+    </section>
+
+    <section class="wangye_section">
+      <div class="wangye_section_head"><h2 class="wangye_section_title">开发与 AI 使用</h2></div>
+      <p class="wangye_para" style="font-size:13px">页面结构、接口与样式由本人使用 Trae 对话式 AI 辅助完成：先描述页面清单与交互需求，AI 生成初版代码，再在浏览器中逐页验证并修正问题。提示词与修改记录见项目根目录的提示词记录文件。</p>
+      <p class="wangye_form_tip" style="margin-top:10px">王烨 · 24001010613 · 计算机24006</p>
+    </section>
+
+    <p class="wangye_footer_note">© 2026 王烨 · 高级网页设计I 三级项目</p>
+  </main>
+</div>
+<script src="js/common.js"></script>
+</body>
+</html>
