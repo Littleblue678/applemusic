@@ -10,26 +10,11 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { DatabaseSync } = require('node:sqlite');
 
-const PORT = parseInt(process.env.PORT, 10) || 3006;
+const PORT = 3006;
 const ROOT = path.resolve(__dirname, '..', 'frontend');
-// 本地开发：数据库落在 backend/applemusic.db；线上部署：数据库放临时目录，持久化交给云端快照
-const DATA_DIR = process.env.DATA_DIR || __dirname;
-fs.mkdirSync(DATA_DIR, { recursive: true });
-const DB_FILE = process.env.DB_FILE || path.join(DATA_DIR, 'applemusic.db');
-const SECRET = process.env.WANGYE_SECRET || 'wangye-24001010613-secret';
+const DB_FILE = path.join(__dirname, 'applemusic.db');
+const SECRET = 'wangye-24001010613-secret';
 const db = new DatabaseSync(DB_FILE);
-
-// 云端快照：配置 GITHUB_TOKEN 与 GITHUB_REPO 后，数据变更自动提交 JSON 到仓库 data 分支，重启时自动恢复
-const CLOUD = {
-  apiBase: process.env.GITHUB_API_BASE || 'https://api.github.com',
-  token: process.env.GITHUB_TOKEN || '',
-  repo: process.env.GITHUB_REPO || '',
-  branch: process.env.GITHUB_BRANCH || 'data',
-  file: process.env.GITHUB_DATA_PATH || 'cloud-db.json',
-  timer: null,
-  saving: false
-};
-CLOUD.enabled = !!(CLOUD.token && CLOUD.repo);
 
 // ---------------- 建表 ----------------
 db.exec(`
@@ -221,100 +206,6 @@ function wangye_listAlbums(query) {
     whereSql + ' ORDER BY ' + orderBy + ' LIMIT ? OFFSET ?'
   ).all(...params, size, (page - 1) * size);
   return { total: total, page: page, size: size, list: rows.map(wangye_albumRow) };
-}
-
-// ---------------- 云端快照：导出 / 导入 / 拉取 / 提交 ----------------
-function wangye_githubHeaders() {
-  return {
-    Authorization: 'Bearer ' + CLOUD.token,
-    Accept: 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28',
-    'User-Agent': 'wangye-applemusic'
-  };
-}
-
-function wangye_cloudDump() {
-  return {
-    users: db.prepare('SELECT id,username,password_hash,salt,nickname,role,created_at FROM wangye_users ORDER BY id').all(),
-    artists: db.prepare('SELECT id,name,intro,created_at FROM wangye_artists ORDER BY id').all(),
-    albums: db.prepare('SELECT id,title,artist_id,category,cover,intro,year,play_count,created_at FROM wangye_albums ORDER BY id').all(),
-    songs: db.prepare('SELECT id,album_id,title,duration,track_no FROM wangye_songs ORDER BY id').all(),
-    comments: db.prepare('SELECT id,user_id,album_id,content,rating,created_at FROM wangye_comments ORDER BY id').all(),
-    favorites: db.prepare('SELECT id,user_id,album_id,created_at FROM wangye_favorites ORDER BY id').all()
-  };
-}
-
-function wangye_cloudImport(snap) {
-  // 快照必须同时含专辑和账号，否则会清空库导致无法登录
-  if (!snap || !Array.isArray(snap.albums) || !snap.albums.length) return false;
-  if (!Array.isArray(snap.users) || !snap.users.length) return false;
-  const now = new Date().toISOString();
-  db.exec('DELETE FROM wangye_songs; DELETE FROM wangye_comments; DELETE FROM wangye_favorites; DELETE FROM wangye_albums; DELETE FROM wangye_artists; DELETE FROM wangye_users;');
-  const insUser = db.prepare('INSERT INTO wangye_users(id,username,password_hash,salt,nickname,role,created_at) VALUES(?,?,?,?,?,?,?)');
-  snap.users.forEach(function (u) {
-    insUser.run(u.id, u.username, u.password_hash || '', u.salt || '', u.nickname || u.username, u.role === 'admin' ? 'admin' : 'user', u.created_at || now);
-  });
-  const insArtist = db.prepare('INSERT INTO wangye_artists(id,name,intro,created_at) VALUES(?,?,?,?)');
-  (snap.artists || []).forEach(function (a) { insArtist.run(a.id, a.name, a.intro || '', a.created_at || now); });
-  const insAlbum = db.prepare('INSERT INTO wangye_albums(id,title,artist_id,category,cover,intro,year,play_count,created_at) VALUES(?,?,?,?,?,?,?,?,?)');
-  snap.albums.forEach(function (a) {
-    insAlbum.run(a.id, a.title, a.artist_id, a.category, a.cover, a.intro || '', a.year || '', parseInt(a.play_count, 10) || 0, a.created_at || now);
-  });
-  const insSong = db.prepare('INSERT INTO wangye_songs(id,album_id,title,duration,track_no) VALUES(?,?,?,?,?)');
-  (snap.songs || []).forEach(function (s) { insSong.run(s.id, s.album_id, s.title, s.duration, s.track_no); });
-  const insComment = db.prepare('INSERT INTO wangye_comments(id,user_id,album_id,content,rating,created_at) VALUES(?,?,?,?,?,?)');
-  (snap.comments || []).forEach(function (c) { insComment.run(c.id, c.user_id, c.album_id, c.content, c.rating, c.created_at || now); });
-  const insFav = db.prepare('INSERT INTO wangye_favorites(id,user_id,album_id,created_at) VALUES(?,?,?,?)');
-  (snap.favorites || []).forEach(function (f) { insFav.run(f.id, f.user_id, f.album_id, f.created_at || now); });
-  return true;
-}
-
-async function wangye_cloudLoad() {
-  if (!CLOUD.enabled) return false;
-  const url = CLOUD.apiBase + '/repos/' + CLOUD.repo + '/contents/' + CLOUD.file + '?ref=' + encodeURIComponent(CLOUD.branch);
-  try {
-    const res = await fetch(url, { headers: wangye_githubHeaders() });
-    if (!res.ok) return false;
-    const info = await res.json();
-    const text = Buffer.from(info.content || '', 'base64').toString('utf8');
-    return wangye_cloudImport(JSON.parse(text));
-  } catch (e) {
-    console.error('[wangye] 云端快照读取异常：' + e.message);
-    return false;
-  }
-}
-
-async function wangye_cloudSave() {
-  if (!CLOUD.enabled || CLOUD.saving) return;
-  CLOUD.saving = true;
-  const url = CLOUD.apiBase + '/repos/' + CLOUD.repo + '/contents/' + CLOUD.file;
-  try {
-    let sha = null;
-    const head = await fetch(url + '?ref=' + encodeURIComponent(CLOUD.branch), { headers: wangye_githubHeaders() });
-    if (head.ok) {
-      const info = await head.json();
-      sha = info.sha || null;
-    }
-    const payload = {
-      message: '数据快照 ' + new Date().toISOString(),
-      content: Buffer.from(JSON.stringify(wangye_cloudDump(), null, 2)).toString('base64'),
-      branch: CLOUD.branch
-    };
-    if (sha) payload.sha = sha;
-    const put = await fetch(url, { method: 'PUT', headers: wangye_githubHeaders(), body: JSON.stringify(payload) });
-    if (!put.ok) console.error('[wangye] 云端快照写入失败：' + put.status + ' ' + (await put.text()).slice(0, 200));
-  } catch (e) {
-    console.error('[wangye] 云端快照写入异常：' + e.message);
-  } finally {
-    CLOUD.saving = false;
-  }
-}
-
-// 数据变更后延迟合并提交，避免连续操作刷出一堆快照
-function wangye_cloudMarkDirty() {
-  if (!CLOUD.enabled) return;
-  clearTimeout(CLOUD.timer);
-  CLOUD.timer = setTimeout(function () { wangye_cloudSave(); }, 2000);
 }
 
 const wangye_routes = {
@@ -607,6 +498,7 @@ function wangye_static(req, res, pathname) {
 }
 
 // ---------------- 启动 ----------------
+wangye_seed();
 const server = http.createServer(async function (req, res) {
   const url = new URL(req.url, 'http://localhost:' + PORT);
   if (req.method === 'OPTIONS') {
@@ -621,26 +513,15 @@ const server = http.createServer(async function (req, res) {
   const handler = wangye_routes[key];
   if (handler) {
     try { await handler(req, res, url); }
-    catch (e) { console.error('[wangye] 接口异常', key, e); wangye_fail(res, 500, '服务器内部错误'); return; }
-    // 写操作以及会累加播放量的详情页，都需要同步云端快照
-    if (req.method !== 'GET' || key === 'GET /api/albums/detail') wangye_cloudMarkDirty();
+    catch (e) { console.error('[wangye] 接口异常', key, e); wangye_fail(res, 500, '服务器内部错误'); }
     return;
   }
   if (url.pathname.startsWith('/api/')) return wangye_fail(res, 404, '接口不存在');
   wangye_static(req, res, url.pathname);
 });
 
-(async function wangye_boot() {
-  wangye_seed();
-  if (CLOUD.enabled) {
-    const restored = await wangye_cloudLoad();
-    console.log('[wangye] 云端快照' + (restored ? '已恢复' : '不存在，用本地数据创建首个快照'));
-    if (!restored) await wangye_cloudSave();
-  }
-  server.listen(PORT, '0.0.0.0', function () {
-    console.log('Apple Music 项目已启动: http://localhost:' + PORT + '/index.html');
-    console.log('后台管理: http://localhost:' + PORT + '/admin/index.html');
-    console.log('管理员账号: admin / admin123');
-    if (CLOUD.enabled) console.log('[wangye] 数据持久化已开启：' + CLOUD.repo + '@' + CLOUD.branch + '/' + CLOUD.file);
-  });
-})();
+server.listen(PORT, function () {
+  console.log('Apple Music 项目已启动: http://localhost:' + PORT + '/index.html');
+  console.log('后台管理: http://localhost:' + PORT + '/admin/index.html');
+  console.log('管理员账号: admin / admin123');
+});
