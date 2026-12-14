@@ -6,6 +6,11 @@
 (function () {
   'use strict';
 
+  // 线上后端地址：填入公网后端地址（不带结尾斜杠）后，静态站直接请求真实后端，实现跨设备共享
+  // 例：window.WANGYE_API_BASE = 'https://applemusic-api.onrender.com';
+  // 留空则使用下面的浏览器内模拟接口，数据只存在本机 localStorage
+  window.WANGYE_API_BASE = window.WANGYE_API_BASE || '';
+
   var wangyeMockScript = document.currentScript ? document.currentScript.src : location.href;
   var wangyeMockBase = wangyeMockScript.replace(/js\/mock\.js(\?.*)?$/, '');
   var wangyeMockKey = 'wangye_mock_db_v3';

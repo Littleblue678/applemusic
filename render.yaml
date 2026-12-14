@@ -1,0 +1,25 @@
+# Render 部署配置：免费 Web 服务 + GitHub 快照持久化
+# 用法：Render → New → Blueprint，选择本仓库即可自动识别
+services:
+  - type: web
+    name: applemusic-api
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: node backend/server.js
+    healthCheckPath: /api/categories
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATA_DIR
+        value: /tmp/applemusic-data
+      - key: GITHUB_REPO
+        value: Littleblue678/applemusic
+      - key: GITHUB_BRANCH
+        value: data
+      - key: GITHUB_DATA_PATH
+        value: cloud-db.json
+      # 需在 Render 后台手动填写：GitHub 细粒度令牌，权限 Contents = Read and write
+      - key: GITHUB_TOKEN
+        sync: false

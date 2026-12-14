@@ -4,7 +4,9 @@
 (function () {
   'use strict';
 
-  var WANGYE_API = '/api';
+  // 后端地址：留空表示同源 /api；线上静态站可在 mock.js 中把 window.WANGYE_API_BASE 设为公网后端地址
+  var WANGYE_API_BASE = String(window.WANGYE_API_BASE || '').replace(/\/+$/, '');
+  var WANGYE_API = WANGYE_API_BASE + '/api';
 
   // 夜间模式：尽早应用已保存的主题，避免刷新时闪白
   try {
@@ -50,7 +52,7 @@
     var wangye_token = wangye_getToken();
     if (wangye_token) wangye_headers.Authorization = 'Bearer ' + wangye_token;
     var wangye_task;
-    if (typeof window.wangyeMockRequest === 'function') {
+    if (!WANGYE_API_BASE && typeof window.wangyeMockRequest === 'function') {
       // GitHub Pages 静态演示版：交给浏览器内的模拟接口
       wangye_task = window.wangyeMockRequest(path, options);
     } else {
@@ -76,7 +78,7 @@
     }).catch(function () {
       return {
         code: -1,
-        message: typeof window.wangyeMockRequest === 'function' ? '静态数据加载失败，请刷新重试' : '网络异常，请确认后端已启动',
+        message: (!WANGYE_API_BASE && typeof window.wangyeMockRequest === 'function') ? '静态数据加载失败，请刷新重试' : '网络异常，请确认后端已启动',
         data: null
       };
     });
