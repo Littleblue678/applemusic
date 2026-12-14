@@ -464,12 +464,15 @@
           }
           if (wangyeMethod === 'DELETE') {
             var wangyeArDel = parseInt(wangyeQuery.id, 10);
-            if (wangyeMockDb.albums.some(function (a) { return a.artist_id === wangyeArDel; })) {
-              return wangyeMockFail(400, '该歌手下还有专辑，不能删除');
-            }
+            // 与后端一致：删除歌手时级联删除其专辑、歌曲、评论与收藏
+            var wangyeArAlbumIds = wangyeMockDb.albums.filter(function (a) { return a.artist_id === wangyeArDel; }).map(function (a) { return a.id; });
+            wangyeMockDb.songs = wangyeMockDb.songs.filter(function (s) { return wangyeArAlbumIds.indexOf(s.album_id) < 0; });
+            wangyeMockDb.comments = wangyeMockDb.comments.filter(function (c) { return wangyeArAlbumIds.indexOf(c.album_id) < 0; });
+            wangyeMockDb.favorites = wangyeMockDb.favorites.filter(function (f) { return wangyeArAlbumIds.indexOf(f.album_id) < 0; });
+            wangyeMockDb.albums = wangyeMockDb.albums.filter(function (a) { return a.artist_id !== wangyeArDel; });
             wangyeMockDb.artists = wangyeMockDb.artists.filter(function (ar) { return ar.id !== wangyeArDel; });
             wangyeMockSave();
-            return wangyeMockOk({ deleted: true });
+            return wangyeMockOk({ deleted: true, albums: wangyeArAlbumIds.length });
           }
         }
         if (wangyePath === '/api/admin/users') {

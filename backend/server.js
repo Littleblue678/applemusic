@@ -438,11 +438,17 @@ const wangye_routes = {
     const me = wangye_auth(req);
     if (!me || me.role !== 'admin') return wangye_fail(res, 401, '未登录或无权限');
     const id = parseInt(url.searchParams.get('id'), 10);
-    if (db.prepare('SELECT COUNT(*) AS n FROM wangye_albums WHERE artist_id=?').get(id).n > 0) {
-      return wangye_fail(res, 400, '该歌手下还有专辑，不能删除');
-    }
+    if (!id) return wangye_fail(res, 400, '缺少 id');
+    // 删除歌手时级联删除其专辑、歌曲、评论与收藏，保证前后台数据一致
+    const albums = db.prepare('SELECT id FROM wangye_albums WHERE artist_id=?').all(id);
+    albums.forEach(function (a) {
+      db.prepare('DELETE FROM wangye_songs WHERE album_id=?').run(a.id);
+      db.prepare('DELETE FROM wangye_comments WHERE album_id=?').run(a.id);
+      db.prepare('DELETE FROM wangye_favorites WHERE album_id=?').run(a.id);
+    });
+    db.prepare('DELETE FROM wangye_albums WHERE artist_id=?').run(id);
     db.prepare('DELETE FROM wangye_artists WHERE id=?').run(id);
-    wangye_ok(res, { deleted: true });
+    wangye_ok(res, { deleted: true, albums: albums.length });
   },
   'GET /api/admin/users': function (req, res, url) {
     const me = wangye_auth(req);

@@ -53,6 +53,12 @@
     });
   }
 
+  function wangye_loadArtists() {
+    return wangye_api('/admin/artists').then(function (res) {
+      if (res.code === 0) wangye_artists = res.data.list;
+    });
+  }
+
   function wangye_drawChart(data) {
     var canvas = document.getElementById('wangye_chart');
     var wangye_ctx = canvas.getContext('2d');
@@ -196,6 +202,14 @@
       '</div>';
   }
 
+  function wangye_modalSelect(label, name, options, value) {
+    return '<div class="wangye_field"><label>' + label + '</label><select class="wangye_input" name="' + name + '">' +
+      options.map(function (o) {
+        return '<option value="' + wangye.escape(o.value) + '"' + (String(o.value) === String(value) ? ' selected' : '') + '>' +
+          wangye.escape(o.label) + '</option>';
+      }).join('') + '</select></div>';
+  }
+
   function wangye_openEdit(id) {
     wangye_editing = id ? Number(id) : null;
     var form = document.getElementById('wangye_modal_form');
@@ -203,10 +217,16 @@
     var row = wangye_editing ? wangye_rows.find(function (r) { return r.id === wangye_editing; }) : null;
 
     if (wangye_tab === 'albums') {
+      var wangye_artistOptions = wangye_artists.map(function (a) { return { value: a.id, label: a.name }; });
+      var wangye_artistField = wangye_artistOptions.length
+        ? wangye_modalSelect('歌手', 'artistId', wangye_artistOptions, row ? row.artistId : wangye_artistOptions[0].value)
+        : wangye_modalField('歌手 ID', 'artistId', row ? row.artistId : 1);
+      var wangye_categories = ['华语流行', '粤语流行', '国际流行', 'R&B', '摇滚', '说唱'];
+      if (row && wangye_categories.indexOf(row.category) < 0) wangye_categories.push(row.category);
       form.innerHTML = wangye_modalField('专辑名称', 'title', row ? row.title : '') +
-        wangye_modalField('歌手 ID', 'artistId', row ? row.artistId : (wangye_artists[0] ? wangye_artists[0].id : 1)) +
-        wangye_modalField('分类', 'category', row ? row.category : '流行') +
-        wangye_modalField('封面路径', 'cover', row ? row.cover : 'images/album1.svg') +
+        wangye_artistField +
+        wangye_modalSelect('分类', 'category', wangye_categories.map(function (c) { return { value: c, label: c }; }), row ? row.category : '华语流行') +
+        wangye_modalField('封面路径', 'cover', row ? row.cover : 'images/covers/yongxuan.jpg') +
         wangye_modalField('年份', 'year', row ? row.year : '2026') +
         wangye_modalField('播放量', 'playCount', row ? row.playCount : 0, 'number') +
         wangye_modalField('简介', 'intro', row ? row.intro : '', 'textarea');
@@ -246,17 +266,24 @@
       if (res.code !== 0) { wangye.toast(res.message); return; }
       wangye.toast('保存成功');
       wangye_closeModal();
+      if (wangye_tab === 'artists') wangye_loadArtists();
       wangye_refresh();
       wangye_loadOverview();
     });
   }
 
   function wangye_remove(id) {
-    if (!confirm('确定删除这条记录吗？')) return;
+    var wangye_target = wangye_rows.find(function (r) { return String(r.id) === String(id); });
+    var wangye_msg = '确定删除这条记录吗？';
+    if (wangye_tab === 'artists' && wangye_target && wangye_target.albums > 0) {
+      wangye_msg = '该歌手下有 ' + wangye_target.albums + ' 张专辑，删除歌手会同时删除其专辑、歌曲、评论和收藏，确定继续吗？';
+    }
+    if (!confirm(wangye_msg)) return;
     var url = { albums: '/admin/albums', artists: '/admin/artists', users: '/admin/users' }[wangye_tab] + '?id=' + id;
     wangye_api(url, { method: 'DELETE' }).then(function (res) {
       if (res.code !== 0) { wangye.toast(res.message); return; }
       wangye.toast('已删除');
+      if (wangye_tab === 'artists') wangye_loadArtists();
       wangye_refresh();
       wangye_loadOverview();
     });
@@ -266,9 +293,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     wangye_guard().then(function () {
       wangye_loadOverview();
-      wangye_api('/admin/artists').then(function (res) {
-        if (res.code === 0) wangye_artists = res.data.list;
-      });
+      wangye_loadArtists();
       wangye_refresh();
 
       document.querySelectorAll('[data-wangye-tab]').forEach(function (btn) {
